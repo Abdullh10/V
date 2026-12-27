@@ -1,66 +1,226 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" data-theme="day">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#e6eef0">
 <title>تدريب مراجعة كيمياء ٢-١</title>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<script>try{const t=localStorage.getItem('chem-theme');if(/^(day|olive|night)$/.test(t))document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Reem+Kufi:wght@500;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f3f5f4;--paper:#fff;--ink:#17262b;--mute:#566a70;--line:#c3cfcf;--main:#0b5563;--soft:#e4eff0;--ok:#17683c;--okbg:#e2f3e8;--no:#a32a22;--nobg:#fbe7e5}
+/* ---------- السمات الثلاث ---------- */
+:root{--bg:#e6eef0;--paper:#fff;--ink:#14272d;--mute:#4a6068;--line:#c4d3d7;--edge:#6f868d;--main:#0a5868;--onmain:#fff;--mainh:#07434f;--soft:#dcebee;--fill:#a5d0d6;--ok:#136038;--onok:#fff;--okbg:#def1e5;--no:#a3281f;--nobg:#fbe7e4;--acc:#ad6500;--shade:0 1px 2px rgba(20,50,60,.06),0 10px 28px -14px rgba(20,50,60,.22);color-scheme:light}
+[data-theme=olive]{--bg:#e3e7d3;--paper:#f8f9f0;--ink:#24291a;--mute:#535940;--line:#c5cbae;--edge:#7a8160;--main:#4b581c;--onmain:#fff;--mainh:#394414;--soft:#e6eacf;--fill:#c0cc8c;--ok:#17603f;--okbg:#d9ecda;--no:#98301f;--nobg:#f6e0d6;--acc:#a05c06;--shade:0 1px 2px rgba(50,55,25,.06),0 10px 28px -14px rgba(50,55,25,.24)}
+[data-theme=night]{--bg:#0f1c21;--paper:#182a31;--ink:#e2ebec;--mute:#a3b6ba;--line:#344a51;--edge:#6d868d;--main:#84c9d0;--onmain:#08262c;--mainh:#a5dbe0;--soft:#223b43;--fill:#2f6570;--ok:#84d4a4;--onok:#0a2a19;--okbg:#1b3c2d;--no:#f4a79c;--nobg:#452a26;--acc:#e8b550;--shade:0 10px 28px -14px rgba(0,0,0,.6);color-scheme:dark}
+/* ---------- الأساس ---------- */
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.75 "IBM Plex Sans Arabic",Tahoma,Arial,sans-serif}
-.wrap{max-width:820px;margin:auto;padding:0 16px 40px}
-header{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;padding:24px 0 16px}
-h1{font-size:25px;line-height:1.4;margin:0}
-button,select{font:inherit;color:inherit}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.75 "IBM Plex Sans Arabic","Geeza Pro",Tahoma,Arial,sans-serif;-webkit-tap-highlight-color:transparent}
+h1,h2,h3,p,ul,ol,dl,dd{margin:0;padding:0}ul,ol{list-style:none}
+button,select{font:inherit;color:inherit;touch-action:manipulation}
 button{cursor:pointer}
-:focus-visible{outline:3px solid #d98a00;outline-offset:2px}
-select,.btn{background:var(--paper);border:1px solid var(--main);color:var(--main);border-radius:6px;padding:7px 18px;min-height:46px}
-.btn:hover:enabled{background:var(--soft)}
-.btn.main{background:var(--main);color:#fff}.btn.main:hover:enabled{background:#083f4a}
-.btn:disabled{opacity:.4;cursor:default}
-.count{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
-.count b{font-size:21px}.count span{color:var(--mute);font-size:16px}
-.time{overflow-x:auto;scrollbar-width:thin;margin:6px 0 18px;padding:10px 0}
-.time ol{list-style:none;display:flex;margin:0;padding:0 4px;width:max-content}
-.time li{position:relative;padding:0 7px}
-.time li::before{content:"";position:absolute;top:50%;right:0;left:0;height:3px;margin-top:-1.5px;background:var(--line)}
-.time li:first-child::before{right:50%}.time li:last-child::before{left:50%}
-.time button{position:relative;width:38px;height:38px;border-radius:50%;border:2px solid var(--line);background:var(--paper);font-size:14px;padding:0;line-height:1}
-.time button.ok{background:var(--ok);border-color:var(--ok);color:#fff}
-.time button.no{background:var(--no);border-color:var(--no);color:#fff}
-.time button[aria-current]{border-color:var(--main);box-shadow:0 0 0 3px var(--bg),0 0 0 6px var(--main);font-weight:700}
-.card{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:24px}
-.topic{color:var(--main);font-size:15px;margin:0 0 6px}
-.q{font-size:21px;font-weight:500;margin:0 0 18px;outline:0}
+:focus{outline:0}
+[data-keys] :focus-visible{outline:2px solid var(--main);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.wrap{max-width:1180px;margin:auto;padding:0 max(16px,env(safe-area-inset-right)) calc(92px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+h1,h3,.big,#cnt,.num{font-family:"Reem Kufi","IBM Plex Sans Arabic","Geeza Pro",Tahoma,sans-serif}
+/* ---------- الترويسة ---------- */
+header{display:grid;grid-template-columns:1fr auto;gap:8px 12px;align-items:center;padding:14px 0 12px}
+h1{grid-column:1/-1;font-size:23px;font-weight:700;line-height:1.4;display:flex;align-items:center;gap:10px}
+h1 svg{width:30px;height:30px;color:var(--main);flex:none}
+.cn{font-family:"IBM Plex Sans Arabic","Geeza Pro",Tahoma,sans-serif}
+.pick{position:relative;display:block;min-width:0}
+.pick::after{content:"";position:absolute;left:18px;top:50%;width:8px;height:8px;margin-top:-7px;border:solid var(--main);border-width:0 2px 2px 0;transform:rotate(45deg);pointer-events:none}
+select{-webkit-appearance:none;appearance:none;width:100%;height:46px;background:var(--paper);border:1px solid var(--edge);border-radius:10px;padding:0 16px 0 40px;font-weight:500;text-overflow:ellipsis;cursor:pointer}
+.themes{display:flex;border:1px solid var(--edge);border-radius:10px;height:46px;background:var(--paper);overflow:hidden}
+.themes button{display:flex;align-items:center;justify-content:center;gap:8px;min-width:44px;height:44px;padding:0 9px;border:0;background:none;font-size:15px;color:var(--mute)}
+.themes button+button{border-right:1px solid var(--line)}
+.themes i{width:22px;height:22px;border-radius:50%;border:1px solid var(--edge);background:linear-gradient(90deg,var(--b) 50%,var(--a) 50%);flex:none}
+.themes button[aria-pressed=true]{background:var(--soft);color:var(--ink);font-weight:700}
+.themes button[aria-pressed=true] i{box-shadow:0 0 0 2px var(--soft),0 0 0 3.5px var(--main)}
+.themes span{display:none}
+/* ---------- تخطيط الصفحة ---------- */
+.deck{display:grid;grid-template-columns:1fr auto;grid-template-areas:"cnt oct" "score oct" "tube tube" "time time" "main main";column-gap:14px;align-items:center}
+#cnt{grid-area:cnt;font-size:22px;font-weight:700;line-height:1.35}
+#score{grid-area:score;color:var(--mute);font-size:15px;line-height:1.5}
+.oct{grid-area:oct;display:flex;align-items:center;gap:12px}
+.oct svg{width:54px;height:54px;flex:none;overflow:visible}
+.oct text{font-size:25px;font-weight:700;fill:var(--ink)}
+.oct circle{fill:none;stroke:var(--edge);stroke-width:1.5;transition:fill .25s,stroke .25s}
+.oct .nuc{fill:var(--soft);stroke:none}
+.oct circle.on{fill:var(--acc);stroke:var(--acc)}
+.oct .last{animation:pop .45s cubic-bezier(.3,1.6,.6,1)}
+.oct p{display:none}
+.tube{grid-area:tube;position:relative;height:12px;margin-top:10px;border:1.5px solid var(--edge);border-radius:7px;background:var(--paper)}
+.tube b{position:absolute;top:1.5px;bottom:1.5px;right:1.5px;width:calc((100% - 3px)*var(--p,0));border-radius:5px;background:var(--main);transition:width .5s ease}
+.tube i{position:absolute;top:-1.5px;bottom:-1.5px;width:1.5px;background:var(--edge)}
+.tube span{display:none}
+.mole{display:none}.mole ul{display:none}
+main{grid-area:main;min-width:0;align-self:start}
+/* ---------- الخط الزمني: ذرات تربطها روابط ---------- */
+.time{grid-area:time;min-width:0;overflow-x:auto;scrollbar-width:none;margin:6px -16px 6px;padding:5px 0 8px;-webkit-mask:linear-gradient(90deg,transparent,#000 28px calc(100% - 28px),transparent);mask:linear-gradient(90deg,transparent,#000 28px calc(100% - 28px),transparent)}
+.time::-webkit-scrollbar{display:none}
+.time ol{display:flex;padding:0 20px;width:max-content;margin:0 auto}
+.time li{position:relative;padding:0 3px;isolation:isolate}
+.time li::before{content:"";position:absolute;z-index:-2;top:50%;right:0;left:0;height:2px;margin-top:-1px;background:var(--edge)}
+.time li:first-child::before{right:50%}.time li:last-child::before{left:50%}.time li:only-child::before{display:none}
+.time button{position:relative;display:block;width:44px;height:44px;border:0;background:none;font-size:15px;font-weight:500;padding:0;line-height:44px}
+.time button::before{content:"";position:absolute;z-index:-1;inset:4px;border-radius:50%;border:1.5px solid var(--edge);background:var(--paper);transition:background .2s}
+.time button.ok{color:var(--onok)}.time button.ok::before{background:var(--ok);border-color:var(--ok)}
+.time button.no{color:var(--no);font-weight:700}.time button.no::before{background:var(--nobg);border:2px solid var(--no)}
+.time button.ok::after,.time button.no::after{content:"";position:absolute;bottom:-5px;left:13.5px;width:17px;height:17px;border-radius:50%;border:2px solid var(--bg);background:var(--no)}
+.time button.no::after{background:linear-gradient(45deg,transparent 44%,var(--bg) 44% 56%,transparent 56%) center/8px 8px no-repeat,linear-gradient(-45deg,transparent 44%,var(--bg) 44% 56%,transparent 56%) center/8px 8px no-repeat,var(--no)}
+.time button.ok::after{background:linear-gradient(-45deg,transparent 44%,var(--bg) 44% 58%,transparent 58%) 5px 3px/7px 7px no-repeat,linear-gradient(45deg,transparent 40%,var(--bg) 40% 62%,transparent 62%) 2px 6px/4px 4px no-repeat,var(--ok)}
+.time button[aria-current]{font-weight:700}
+.time button[aria-current]::before{inset:3px;box-shadow:0 0 0 2px var(--bg),0 0 0 4.5px var(--main);border-color:var(--main)}
+/* ---------- بطاقة السؤال ---------- */
+.card{background:var(--paper);border-radius:16px;padding:18px 16px 20px;box-shadow:var(--shade)}
+.topic{display:flex;align-items:center;gap:10px;color:var(--mute);font-size:15px;font-weight:500;margin-bottom:10px}
+.sym{display:grid;place-items:center;flex:none;width:46px;height:40px;background:var(--soft);color:var(--main);font-weight:700;font-size:15px;line-height:1;direction:ltr;clip-path:polygon(22% 0,78% 0,100% 50%,78% 100%,22% 100%,0 50%)}
+.q{font-size:20px;font-weight:500;line-height:1.7;margin-bottom:16px;text-wrap:pretty}
 .opts{display:grid;gap:10px}
-.opt{display:flex;gap:12px;align-items:center;text-align:right;background:var(--paper);border:1px solid #9fb0b3;border-radius:6px;padding:10px 16px;min-height:52px}
-.opt:hover:enabled{border-color:var(--main);background:var(--soft)}
-.opt:disabled{cursor:default}
-.opt em{font-style:normal;color:var(--mute)}
-.opt.good{border-color:var(--ok);background:var(--okbg)}
-.opt.bad{border-color:var(--no);background:var(--nobg)}
+.opt{display:flex;gap:14px;align-items:center;text-align:right;width:100%;background:var(--paper);border:1.5px solid var(--edge);border-radius:12px;padding:8px 10px;min-height:56px;transition:background .18s,border-color .18s,transform .12s}
+.opt>span{flex:1;min-width:0}
+.opt em{display:grid;place-items:center;flex:none;width:36px;height:36px;border-radius:9px;background:var(--soft);color:var(--main);font-style:normal;font-weight:700;line-height:1}
+.opt em svg{width:20px;height:20px}
+.opt small{flex:none;font-size:14px;font-weight:700}
+.opt:active:enabled{transform:scale(.99)}
+.opt:disabled{cursor:default;color:var(--mute);border-color:var(--line)}
+.opt.good{border-color:var(--ok);background:var(--okbg);color:var(--ink)}.opt.good em{background:var(--ok);color:var(--onok)}.opt.good small{color:var(--ok)}
+.opt.bad{border-color:var(--no);background:var(--nobg);color:var(--ink)}.opt.bad em{background:var(--no);color:var(--onok)}.opt.bad small{color:var(--no)}
 .f{direction:ltr;unicode-bidi:isolate;display:inline-block;max-width:100%}
 sub,sup{font-size:.72em;line-height:0}
-.fb{margin-top:16px;padding:12px 16px;border-radius:6px}
+.fb{margin-top:14px;padding:12px 16px;border-radius:12px;animation:rise .3s ease both}
 .fb.good{background:var(--okbg)}.fb.bad{background:var(--nobg)}
-.nav{display:flex;justify-content:space-between;gap:10px;margin-top:16px}
-.bx{display:inline-flex;direction:ltr;vertical-align:middle}.bx i{font-style:normal;width:40px;height:34px;display:grid;place-items:center;border:1.5px solid currentColor;line-height:1}.bx i+i{border-left:0}
-.lw{display:block;width:130px}
-.mol{display:block;margin:0 0 16px;width:190px}
-table{width:100%;border-collapse:collapse;margin:12px 0 20px}
-th,td{text-align:right;padding:8px 4px;border-bottom:1px solid var(--line)}
-.acts{display:flex;flex-wrap:wrap;gap:10px}
-@media(max-width:600px){h1{font-size:22px}.card{padding:18px 16px}.q{font-size:19px}select{width:100%}}
+.fb p:first-child{font-weight:500}.fb.good b{color:var(--ok)}.fb.bad b{color:var(--no)}
+.cheer{display:flex;align-items:center;gap:12px;margin-top:10px;padding:8px 4px 0;font-weight:500;line-height:1.6;animation:rise .4s .12s ease both}
+.cheer svg{width:46px;height:46px;flex:none;overflow:visible}
+.cheer polygon{fill:none;stroke:var(--line);stroke-width:4;stroke-linejoin:round}
+.cheer polygon+polygon{stroke:var(--acc);stroke-dasharray:var(--p) 100;animation:trace .8s .2s ease both}
+.cheer text{font-size:14px;font-weight:700;fill:var(--ink)}
+/* ---------- الأزرار ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:6px 18px;border:1.5px solid var(--edge);border-radius:12px;background:var(--paper);color:var(--main);font-weight:500;line-height:1.4;transition:background .18s,border-color .18s}
+.btn svg{width:18px;height:18px;flex:none}
+.btn.main{background:var(--main);border-color:var(--main);color:var(--onmain);font-weight:700}
+.btn.quiet{border-color:transparent;background:none}
+.btn:disabled{opacity:.45;cursor:default}
+.nav{position:fixed;z-index:3;bottom:0;right:0;left:0;display:flex;gap:8px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line)}
+.nav .btn{padding:6px 12px}.nav [data-go="1"]{flex:1.5}.nav [data-go="-1"]{flex:1}
+@media(hover:hover){.opt:hover:enabled{border-color:var(--main);background:var(--soft)}.btn:hover:enabled{background:var(--soft)}.btn.main:hover:enabled{background:var(--mainh);border-color:var(--mainh)}.time button:hover:not(.ok,.no)::before{background:var(--soft)}.themes button:hover{background:var(--soft)}}
+/* ---------- رسوم الأسئلة ---------- */
+.bx{display:inline-flex;direction:ltr;vertical-align:middle}.bx i{font-style:normal;width:42px;height:36px;display:grid;place-items:center;border:1.5px solid currentColor;line-height:1}.bx i+i{border-left:0}
+.lw{display:block;width:124px}
+.mol{display:block;margin:0 0 16px;width:190px;border-radius:12px}
+[data-theme=night] .mol{background:#e7f0f1;padding:8px 12px;width:206px}
+/* ---------- النتيجة ---------- */
+.end .oct,.end .tube,.end .mole{display:none}
+.end #cnt{font-size:26px}
+.hero{position:relative;overflow:hidden;display:grid;gap:8px 32px;justify-items:center;padding:24px 18px}
+.hero>div:not(.bub){width:100%;position:relative}
+.hero .mol7{width:min(230px,66vw)}.hero>.mol7,.hero>div:not(.bub){position:relative;z-index:1}
+.mol7{display:block;overflow:visible}
+.mol7 polygon{fill:var(--paper);stroke:var(--main);stroke-width:2.5;stroke-linejoin:round}
+.mol7 .lv{fill:var(--fill);transform-box:fill-box;transform-origin:50% 100%;transform:scaleY(var(--v));transition:transform .6s ease}
+.mol7 .rim{fill:none}
+.mol7 .now .rim{stroke:var(--acc);stroke-width:4.5}
+.mol7 text{font:700 17px "IBM Plex Sans Arabic",Arial,sans-serif;fill:var(--ink)}
+.hero .lv{animation:fillup .9s calc(var(--i)*.09s + .15s) ease both}
+.big{font-size:30px;font-weight:700;line-height:1.4}
+.q.sum{font-size:20px;margin:2px 0 6px}
+.hero p{color:var(--mute)}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.acts .btn{flex:1 1 auto}
+.note{background:var(--soft);border-radius:12px;padding:10px 16px;margin-bottom:12px;font-weight:500}
+.hero .note{color:var(--ink);margin:0 0 14px}
+h3{font-size:23px;font-weight:700;line-height:1.5;margin:28px 0 10px}
+.tops{display:grid;gap:4px 28px}
+.tops li{display:grid;grid-template-columns:46px 1fr auto;gap:0 12px;align-items:center;padding:8px 0;line-height:1.5}
+.tops small{color:var(--mute);font-size:16px}
+.tops .sym{grid-row:span 2}
+.bar{grid-column:2/-1;height:6px;border-radius:3px;background:var(--line);overflow:hidden}
+.bar b{display:block;height:100%;border-radius:3px;background:var(--main)}
+.wh{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;justify-content:space-between;margin:28px 0 10px}.wh h3{margin:0}
+.miss{padding:4px 16px}
+.miss li{padding:18px 0 20px;scroll-margin-top:12px}
+.miss li+li{border-top:1px solid var(--line)}
+.miss .topic{margin-bottom:6px}
+.miss .q{font-size:19px;margin-bottom:12px}
+.pair{display:grid;gap:8px}
+.pair>div{display:flex;gap:12px;align-items:center;border-radius:10px;padding:8px 12px;background:var(--nobg)}
+.pair>div+div{background:var(--okbg)}
+.pair svg.ic{width:22px;height:22px;flex:none;color:var(--no)}.pair div+div svg.ic{color:var(--ok)}
+.pair dt{font-size:14px;color:var(--mute);line-height:1.4}.pair dd{font-weight:500;line-height:1.6}
+.miss .why{margin:10px 0 12px}
+.none{display:flex;gap:16px;align-items:center;margin-top:12px}
+.none svg{width:44px;height:44px;flex:none;color:var(--ok)}
+.bub{position:absolute;inset:0;pointer-events:none}
+.bub i{position:absolute;bottom:-20px;right:var(--x);width:var(--s);height:var(--s);border-radius:50%;border:2px solid var(--main);opacity:0;animation:up 3s var(--d) ease-in both}
+.bub i:nth-child(3n){border:0;max-width:9px;max-height:9px;background:var(--acc)}.bub i:nth-child(4n){border-color:var(--ok)}
+@keyframes up{0%{opacity:0;transform:translate(0,0)}15%{opacity:.75}70%{opacity:.5}100%{opacity:0;transform:translate(var(--w),-440px)}}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}}
+@keyframes pop{from{transform:scale(0)}}.oct circle{transform-box:fill-box;transform-origin:center}
+@keyframes trace{from{stroke-dasharray:0 100}}
+@keyframes fillup{from{transform:scaleY(0)}}
+.shift,.shift *,.shift *::before{transition:background-color .35s,border-color .35s,color .35s,fill .35s,stroke .35s!important}
+/* ---------- الشاشات الأوسع ---------- */
+@media(min-width:720px){
+ .wrap{padding-bottom:16px;padding-right:28px;padding-left:28px;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+ header{grid-template-columns:1fr minmax(200px,270px) auto;padding:14px 0 8px}
+ h1{grid-column:auto;font-size:25px}h1 svg{width:34px;height:34px}
+ .themes button{padding:0 12px}
+ .deck{flex:1;grid-template-columns:minmax(0,1fr) 208px;grid-template-rows:auto auto auto auto auto 1fr;grid-template-areas:"time time" "main cnt" "main score" "main tube" "main oct" "main mole";column-gap:28px}
+ .time{margin:0 -28px 8px}.time ol{padding:0 28px}
+ #cnt{font-size:25px}#score{font-size:16px}
+ .tube{height:14px;margin:12px 0 26px}
+ .tube span{display:block;position:absolute;top:15px;transform:translateX(50%);font-size:12.5px;color:var(--mute);line-height:1.5}
+ .oct{padding:10px 0 12px}
+ .oct svg{width:66px;height:66px}.oct p{display:block;font-size:15px;line-height:1.55;color:var(--mute)}
+ .mole{grid-area:mole;display:block;align-self:start;padding-top:6px}
+ .mole p{font-size:14px;line-height:1.6;color:var(--mute);margin-top:8px}
+ main{align-self:stretch;display:flex;flex-direction:column}
+ .deck:not(.end) .card{flex:1;padding:24px 30px 26px}
+ .q{font-size:23px;margin-bottom:18px}
+ .opt{font-size:19px;min-height:62px;padding:10px 14px}.opt em{width:40px;height:40px}
+ .nav{position:sticky;padding:12px 0 4px;border:0;justify-content:space-between}
+ .nav .btn{padding:6px 24px;min-width:130px}.nav [data-go="1"]{flex:none;min-width:190px}.nav [data-go="-1"]{flex:none}
+ .deck.end{grid-template-columns:1fr auto;grid-template-rows:auto auto 1fr;grid-template-areas:"cnt score" "time time" "main main"}
+ .end main{display:block}
+ .hero{grid-template-columns:auto 1fr;align-items:center;justify-items:start;padding:28px 36px}.hero .mol7{width:240px}
+ .big{font-size:36px}.acts .btn{flex:none}
+ .tops{grid-template-columns:1fr 1fr}
+ .tops.card,.miss{padding:12px 30px}.pair{grid-template-columns:1fr 1fr}
+}
+@media(min-width:900px){.themes span{display:inline}.deck:not(.end){grid-template-columns:minmax(0,1fr) 232px}}
+@media(min-width:1150px){.deck:not(.end){grid-template-columns:minmax(0,1fr) 264px;column-gap:40px}.deck:not(.end) .card{padding:30px 40px}}
+@media(min-width:720px) and (min-height:950px){.q{font-size:26px;margin-bottom:24px}.miss .q{font-size:20px;margin-bottom:12px}.q.sum{font-size:22px;margin:2px 0 6px}.opts{gap:14px}.opt{min-height:76px;font-size:21px}.fb{font-size:19px;padding:16px 20px;margin-top:20px}.deck:not(.end) .card{flex:0 1 auto;min-height:620px}}
+/* آيباد بالوضع الرأسي: البطاقة بعرض الصفحة ومفتاح الموضوعات أسفلها */
+@media(min-width:720px) and (min-height:950px) and (orientation:portrait){
+ .deck:not(.end){grid-template-columns:minmax(0,1fr) auto;grid-template-rows:repeat(5,auto) 1fr;grid-template-areas:"cnt oct" "score oct" "tube tube" "time time" "main main" "mole mole"}
+ .deck:not(.end) #cnt{font-size:28px}.oct{padding:4px 0 0}.time{margin-top:2px}
+ .deck:not(.end) .card{min-height:max(440px,calc(100dvh - 640px));padding:28px 36px}
+ .deck:not(.end) .mole{display:grid;grid-template-columns:230px 1fr;gap:36px;align-items:center;padding-top:22px;align-self:start}
+ .mole p{margin:0 0 8px;font-size:16px}
+ .mole ul{display:grid;grid-template-columns:1fr 1fr;gap:6px 20px;font-size:16px}
+ .mole li{display:flex;align-items:center;gap:10px;line-height:1.4}.mole .sym{background:var(--paper)}.mole .now{font-weight:700}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.bub{display:none}}
 </style>
 </head>
 <body>
 <div class="wrap">
-<header><h1>تدريب مراجعة كيمياء ٢-١</h1><select id="topic" aria-label="اختر الموضوع"></select></header>
-<div class="count"><b id="cnt"></b><span id="score"></span></div>
+<header><h1><svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M17 3 29 10V24L17 31 5 24V10Z"/><path d="M17 8.5 24.4 12.8M24.4 21.2 17 25.5M9.6 21.2V12.8"/></svg><span>تدريب مراجعة كيمياء <span class="cn">٢-١</span></span></h1>
+<div class="pick"><select id="topic" aria-label="اختر الموضوع"></select></div>
+<div class="themes" id="themes" role="group" aria-label="ألوان الصفحة"><button data-t="day" title="نهاري" aria-label="نهاري" style="--a:#e6eef0;--b:#0a5868"><i></i><span>نهاري</span></button><button data-t="olive" title="زيتوني" aria-label="زيتوني" style="--a:#e3e7d3;--b:#6b7a2c"><i></i><span>زيتوني</span></button><button data-t="night" title="ليلي" aria-label="ليلي" style="--a:#84c9d0;--b:#0f1c21"><i></i><span>ليلي</span></button></div></header>
+<div class="deck" id="deck">
 <nav class="time" id="time" aria-label="الخط الزمني للأسئلة"><ol id="line"></ol></nav>
+<b id="cnt"></b><span id="score"></span>
+<div class="tube" id="tube" role="img"><b></b><i style="right:25%"></i><i style="right:50%"></i><i style="right:75%"></i><span style="right:25%">٢٥٪</span><span style="right:50%">٥٠٪</span><span style="right:75%">٧٥٪</span></div>
+<div class="oct" id="oct" role="img"><svg viewBox="0 0 66 66" aria-hidden="true"></svg><p></p></div>
 <main id="main"></main>
+<div class="mole" id="mole"></div>
+</div>
 </div>
 <script>
 /* الصيغ بين علامتي $ : _ للأسفل و ^ للأعلى.
@@ -258,34 +418,132 @@ M.forEach((m,i)=>{const n=i+1;Q.push({t:m[0],q:m[1],o:m[2],a:m[3],e:m[4],mol:n==
 const $=i=>document.getElementById(i);
 let L=Q,cur=0; /* L: الأسئلة المعروضة، x.v: اختيار الطالب */
 const done=x=>x.v!==undefined;
-function draw(focus){const end=cur===L.length,right=L.filter(x=>x.v===x.a).length,ans=L.filter(done).length;
- $('cnt').textContent=end?'النتيجة':'السؤال '+ar(cur+1)+' من '+ar(L.length);
- $('score').textContent='الصحيح '+ar(right)+' من '+ar(ans)+' إجابة';
- [...$('line').children].forEach((li,i)=>{const b=li.firstChild,x=L[i];b.className=done(x)?(x.v===x.a?'ok':'no'):'';
-  b.setAttribute('aria-label','السؤال '+(i+1)+(done(x)?(x.v===x.a?'، صحيح':'، خطأ'):''));
-  if(i===cur){b.setAttribute('aria-current','step');const a=$('time').getBoundingClientRect(),r=b.getBoundingClientRect();$('time').scrollLeft+=r.left+r.width/2-a.left-a.width/2}else b.removeAttribute('aria-current')});
- if(end)return result(right,ans);
- const x=L[cur],d=done(x);
- $('main').innerHTML=`<section class="card"><p class="topic">${T[x.t]}</p><h2 class="q" tabindex="-1">${fx(x.q)}</h2>${x.mol?MOL:''}<div class="opts">${x.o.map((o,i)=>`<button class="opt${d?(i===x.a?' good':i===x.v?' bad':''):''}" data-o="${i}" ${d?'disabled':''}><em>${'أبج'[i]})</em><span>${fx(o)}</span></button>`).join('')}</div>`
- +`<div role="status">${d?`<div class="fb ${x.v===x.a?'good':'bad'}"><b>${x.v===x.a?'إجابة صحيحة.':'إجابة غير صحيحة.'}</b> ${fx(x.e)}</div>`:''}</div></section>`
- +`<div class="nav"><button class="btn" data-go="-1" ${cur?'':'disabled'}>السابق</button><button class="btn${d?' main':''}" data-go="1">${cur===L.length-1?'عرض النتيجة':'التالي'}</button></div>`;
- if(focus==='q')$('main').querySelector('.q').focus({preventScroll:true});
- if(focus==='next')$('main').querySelector('[data-go="1"]').focus({preventScroll:true})}
-function result(right,ans){const wrong=L.some(x=>done(x)&&x.v!==x.a),left=L.length-ans;
- const rows=T.map((t,i)=>{const s=L.filter(x=>x.t===i);return s.length?`<tr><td>${t}</td><td>${ar(s.filter(x=>x.v===x.a).length)} من ${ar(s.length)}</td></tr>`:''}).join('');
- $('main').innerHTML=`<section class="card"><h2 class="q" tabindex="-1">أجبت إجابة صحيحة عن ${ar(right)} من ${ar(L.length)}</h2>${left?`<p>بقيت أسئلة لم تجب عنها، وعددها ${ar(left)}.</p>`:''}<table><thead><tr><th>الموضوع</th><th>الصحيح</th></tr></thead><tbody>${rows}</tbody></table><div class="acts">${left?'<button class="btn main" data-act="left">أكمل الأسئلة الباقية</button>':''}${wrong?'<button class="btn" data-act="wrong">أعد الأسئلة الخاطئة</button>':''}<button class="btn" data-act="all">ابدأ من جديد</button></div></section>`;
- $('main').querySelector('.q').focus({preventScroll:true})}
-function load(list){L=list;cur=0;$('line').innerHTML=L.map((_,i)=>`<li><button data-i="${i}">${ar(i+1)}</button></li>`).join('');draw()}
+
+/* ---------- أدوات العرض ---------- */
+const IC={ok:'<svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5 8.3 15 16 5.5" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+ no:'<svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5 15 15M15 5 5 15" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg>',
+ re:'<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10a6 6 0 1 0 2-4.5M6 2v4h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'};
+const SY=['e⁻','Ne','Na⁺','C–H','mol','H₂O','P·V']; /* رمز كل موضوع */
+const sym=t=>`<span class="sym" aria-hidden="true">${SY[t]}</span>`;
+/* تمييز العدد: مفرد، مثنى، جمع (٣-١٠)، تمييز منصوب (١١-٩٩)، مفرد (١٠٠) */
+const count=(n,one,two,few,many,hun)=>n===1?one:n===2?two:ar(n)+' '+(n%100>2&&n%100<11?few:n%100>10?many:hun);
+const qs=n=>count(n,'سؤال واحد','سؤالان','أسئلة','سؤالًا','سؤال');
+const pc=(a,b)=>ar(b?Math.floor(a/b*100):0)+'٪';
+const right=x=>x.v===x.a,isWrong=x=>done(x)&&x.v!==x.a;
+/* جزيء من سبع حلقات، حلقة لكل موضوع، تمتلئ بنسبة الإجابات الصحيحة */
+const HX=[[0,0],[1,0],[.5,.866],[-.5,.866],[-1,0],[-.5,-.866],[.5,-.866]].map(([x,y])=>[110+x*67,103+y*67]);
+const hex=([x,y],r)=>[0,1,2,3,4,5].map(k=>(x+r*Math.sin(k*Math.PI/3)).toFixed(1)+','+(y-r*Math.cos(k*Math.PI/3)).toFixed(1)).join(' ');
+const share=i=>{const s=Q.filter(x=>x.t===i);return s.filter(right).length/s.length};
+const mol7=(id,on)=>`<svg class="mol7" viewBox="0 0 220 206" role="img" aria-label="جزيء من سبع حلقات، تمتلئ كل حلقة بالإجابات الصحيحة في موضوعها"><defs>${HX.map((c,i)=>`<clipPath id="${id+i}"><polygon points="${hex(c,38.7)}"/></clipPath>`).join('')}</defs>`
+ +HX.map((c,i)=>`<g><polygon points="${hex(c,38.7)}"/><g clip-path="url(#${id+i})"><rect class="lv" style="--v:${share(i).toFixed(3)};--i:${i}" x="${c[0]-36}" y="${c[1]-39}" width="72" height="78"/></g></g>`).join('')
+ +HX.map((c,i)=>[c,i]).sort((a,b)=>(a[1]===on)-(b[1]===on)).map(([c,i])=>`<g class="${i===on?'now':''}"><polygon class="rim" points="${hex(c,38.7)}"/><text x="${c[0]}" y="${c[1]+6}" text-anchor="middle" direction="ltr">${SY[i]}</text></g>`).join('')+'</svg>';
+
+/* ---------- التشجيع ---------- */
+let streak=0,note=null; /* note: رسالة تظهر لحظة الإجابة فقط */
+const turn={};const pick=(k,a)=>a[turn[k]=((turn[k]??Math.floor(Math.random()*a.length))+1)%a.length];
+const GOOD=['أحسنت.','إجابة دقيقة.','فهم واضح للفكرة.','ممتاز.','خطوة ثابتة إلى الأمام.','الفكرة حاضرة.','تركيز جميل.'];
+const KIND=['لا بأس، التوضيح يبيّن الفكرة.','الخطأ هنا أنفع من الخطأ في الاختبار.','يمكن إعادة هذا السؤال من صفحة النتيجة.','هذا موضع يستحق دقيقة مراجعة.','لا بأس، كل تصحيح يثبّت المعلومة.'];
+const RUN={3:'ثلاث إجابات صحيحة متتالية.',5:'خمس إجابات متتالية، تركيز واضح.',8:'اكتملت الثمانية، مثل مدار الغاز النبيل.'};
+const MILE={25:['اكتمل ربع الأسئلة، بداية ثابتة.','ربع الأسئلة انتهى، والإيقاع جيد.'],50:['وصلنا إلى المنتصف، عمل متواصل يستحق التقدير.','نصف الأسئلة انتهى، والباقي أقصر مما يبدو.'],75:['ثلاثة أرباع الأسئلة انتهت، النهاية قريبة.','لم يبق سوى الربع الأخير.'],100:['اكتملت الأسئلة كلها، والنتيجة جاهزة.']};
+function cheer(x){const ok=right(x),was=streak;streak=ok?streak+1:0;
+ let say=ok?RUN[streak]||(streak%8===0?ar(streak)+' إجابة صحيحة متتالية.':pick('g',GOOD)):was>2?'توقفت السلسلة عند '+ar(was)+'، والسلسلة التالية تبدأ الآن.':pick('k',KIND);
+ if(round)say=ok?'صُحح هذا السؤال.':'ما زال يحتاج إلى مراجعة، وإعادته متاحة في أي وقت.';
+ const n=L.filter(done).length,m=round||L.length<8?0:[100,75,50,25].find(p=>n===Math.ceil(L.length*p/100))||0;
+ note={x,say,m,text:m?pick(m,MILE[m]):''}}
+
+/* ---------- جولة إعادة الأخطاء ----------
+   L تصبح قائمة الإعادة، وتُحفظ القائمة الأصلية في round.
+   الإجابة السابقة في x.old تعود كما هي إن لم يُجب الطالب عن السؤال في الجولة. */
+let round=null,said=null;
+function redo(list,from){round={base:L,list,from};list.forEach(x=>{x.old=x.v;delete x.v});note=said=null;show(list,0,'q')}
+function endRound(){const r=round;round=null;let fixed=0;
+ r.list.forEach(x=>{if(!done(x))x.v=x.old;else if(right(x)){x.fix=true;fixed++}delete x.old});
+ const n=r.list.length,left=n-fixed;
+ said={from:r.from,text:n===1?(fixed?'صُحح السؤال وأُضيف إلى النتيجة.':'ما زال السؤال في قائمة الأخطاء، وإعادته متاحة في أي وقت.')
+  :!left?'صُححت أسئلة الإعادة كلها، وعددها '+ar(n)+'.':fixed?'عدد ما صُحح في الإعادة '+ar(fixed)+' من '+ar(n)+'، والباقي في قائمة الأخطاء.':'لم يُصحح سؤال في هذه الجولة. قراءة التوضيح قبل الإعادة تساعد كثيرًا.'};
+ return r.base}
+
+/* ---------- الرسم ---------- */
+let shown=null;
+const calm=()=>matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth';
+function frame(){const end=cur===L.length,n=L.filter(done).length;
+ $('deck').classList.toggle('end',end);
+ $('cnt').textContent=end?'النتيجة':(round?'إعادة ':'السؤال ')+ar(cur+1)+' من '+ar(L.length);
+ $('score').textContent='الصحيح '+ar(L.filter(right).length)+' من '+ar(n)+' إجابة';
+ $('tube').style.setProperty('--p',n/L.length);$('tube').setAttribute('aria-label','نسبة التقدم '+pc(n,L.length));
+ const k=streak?(streak-1)%8+1:0;
+ $('oct').firstChild.innerHTML=[[25,5],[41,5],[61,25],[61,41],[41,61],[25,61],[5,41],[5,25]].map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="4.2" class="${i<k?'on':''}${i===k-1&&note?' last':''}"/>`).join('')+'<circle class="nuc" cx="33" cy="33" r="17"/>'+(streak?`<text class="num" x="33" y="41" text-anchor="middle">${ar(streak)}</text>`:'');
+ $('oct').lastChild.textContent=streak?(streak>1?'إجابات صحيحة متتالية':'إجابة صحيحة واحدة، والهدف ثمانية'):'كل إجابة صحيحة متتالية تضيف إلكترونًا';
+ $('oct').setAttribute('aria-label','الإجابات الصحيحة المتتالية: '+ar(streak));
+ [...$('line').children].forEach((li,i)=>{const b=li.firstChild,x=L[i];b.className=done(x)?(right(x)?'ok':'no'):'';
+  b.setAttribute('aria-label','السؤال '+ar(i+1)+(done(x)?(right(x)?'، صحيح':'، خطأ'):''));
+  if(i===cur){b.setAttribute('aria-current','step');const a=$('time').getBoundingClientRect(),r=b.getBoundingClientRect(),d=r.left+r.width/2-a.left-a.width/2;
+   $('time').scrollBy({left:d,behavior:Math.abs(d)<400?calm():'auto'})}else b.removeAttribute('aria-current')});
+ return end}
+function draw(focus){
+ if(round&&cur===L.length){const base=endRound();return show(base,base.length)}
+ if(frame()){shown=null;return result()}
+ const x=L[cur],fresh=shown!==x||!$('main').querySelector('.opts');
+ if(note&&note.x!==x)note=null;
+ if(fresh){shown=x;
+  $('main').innerHTML=`<section class="card"><p class="topic">${sym(x.t)}<span>${T[x.t]}</span></p><h2 class="q" tabindex="-1">${fx(x.q)}</h2>${x.mol?MOL:''}<div class="opts">${x.o.map((o,i)=>`<button class="opt" data-o="${i}"><em></em><span>${fx(o)}</span><small></small></button>`).join('')}</div><div role="status"></div></section>`
+  +`<div class="nav"><button class="btn" data-go="-1">السابق</button><button class="btn quiet" data-act="end">${round?'إنهاء الإعادة':'النتيجة'}</button><button class="btn" data-go="1"></button></div>`;
+  $('mole').innerHTML=mol7('s',x.t)+'<div><p>كل حلقة موضوع، وتمتلئ بالإجابات الصحيحة.</p><ul>'+T.map((n,i)=>`<li${i===x.t?' class="now"':''}>${sym(i)}${n}</li>`).join('')+'</ul></div>'}
+ paint(x);
+ if(focus==='q'){$('main').querySelector('.q').focus({preventScroll:true});const y=$('cnt').getBoundingClientRect().top;if(y<0||matchMedia('(min-width:720px)').matches&&scrollY)scrollTo(0,0)}
+ if(focus==='next'){$('main').querySelector('[data-go="1"]').focus({preventScroll:true});
+  const b=$('main').querySelector('[role=status]').lastChild.getBoundingClientRect().bottom,lim=$('main').querySelector('.nav').getBoundingClientRect().top-12;if(b>lim)scrollBy({top:b-lim,behavior:calm()})}}
+/* يحدّث حالة السؤال المعروض دون إعادة بنائه، فتُقرأ الرسالة في قارئ الشاشة وتبقى الحركة هادئة */
+function paint(x){const d=done(x),m=$('main'),last=cur===L.length-1;
+ m.querySelectorAll('.opt').forEach((b,i)=>{const s=!d?'':i===x.a?'good':i===x.v?'bad':'';b.className='opt'+(s?' '+s:'');b.disabled=d;
+  b.children[0].innerHTML=s==='good'?IC.ok:s==='bad'?IC.no:'أبج'[i];b.children[2].textContent=s==='good'?(right(x)?'إجابتك':'الصحيح'):s==='bad'?'إجابتك':''});
+ const ok=right(x);
+ m.querySelector('[role=status]').innerHTML=d?`<div class="fb ${ok?'good':'bad'}"><p><b>${ok?'إجابة صحيحة.':'إجابة غير صحيحة.'}</b> ${note?note.say:''}</p><p>${fx(x.e)}</p></div>`
+  +(note&&note.m?`<div class="cheer"><svg viewBox="0 0 46 46" aria-hidden="true" style="--p:${note.m}"><polygon points="${hex([23,23],20)}"/><polygon pathLength="100" points="${hex([23,23],20)}"/><text class="num" x="23" y="28" text-anchor="middle">${ar(note.m)}٪</text></svg><p>${note.text}</p></div>`:''):'';
+ const [p,e,n]=m.querySelector('.nav').children;p.disabled=!cur;e.hidden=last;n.className='btn'+(d?' main':'');n.textContent=last?'عرض النتيجة':'التالي';
+ $('mole').querySelectorAll('.lv').forEach((r,i)=>r.style.setProperty('--v',share(i).toFixed(3)))}
+
+function result(){const n=L.length,ok=L.filter(right).length,ans=L.filter(done).length,left=n-ans,bad=L.filter(isWrong),fix=L.filter(x=>right(x)&&x.fix).length,p=ok/n;
+ const all=!left&&!bad.length;
+ const big=!ans?'النتيجة تبدأ بأول إجابة':left?'نتيجة حتى الآن':all?(fix?'اكتمل كل شيء':'علامة كاملة'):p>=.85?'نتيجة قوية':p>=.6?'تقدم جيد':'بداية يُبنى عليها';
+ const sub=!ans?'لم تُسجل إجابات بعد، والأسئلة في انتظار البداية.':left?'أُجيب عن '+ar(ans)+'، وبقي '+qs(left)+' بلا إجابة.':all?(fix?'لم يبق خطأ واحد. المراجعة أدت غرضها.':'كل الإجابات صحيحة من أول مرة. إنجاز يستحق الفخر.'):p>=.85?'لم يبق إلا القليل، ومراجعة الأخطاء تكمل الصورة.':p>=.6?'مراجعة الأخطاء أدناه أقصر طريق إلى نتيجة أعلى.':'التوضيحات أدناه تجمع ما يحتاج إلى مراجعة، والإعادة متاحة بلا حدود.';
+ const msg=said&&`<p class="note" role="status">${said.text}</p>`;
+ const tops=T.map((t,i)=>{const s=L.filter(x=>x.t===i),r=s.filter(right).length;return s.length?`<li>${sym(i)}<span>${t}</span><small>${ar(r)} من ${ar(s.length)}</small><span class="bar" aria-hidden="true"><b style="width:${r/s.length*100}%"></b></span></li>`:''}).join('');
+ $('main').innerHTML=`<section class="card hero">${!left&&!said?'<div class="bub" aria-hidden="true">'+Array.from({length:all?26:9},(_,i)=>`<i style="--x:${(i*37+5)%97}%;--s:${8+i*7%5*5}px;--d:${(i*.13%1.9).toFixed(2)}s;--w:${i%2?18:-18}px"></i>`).join('')+'</div>':''}${mol7('h',-1)}<div>${msg&&!said.from?msg:''}<p class="big" style="color:var(--ink)">${big}</p><h2 class="q sum" tabindex="-1">${ar(ok)} من ${ar(n)} إجابة صحيحة${ans?'، أي '+pc(ok,n):''}</h2><p>${sub}${fix&&!all?' عدد ما صُحح بالإعادة: '+ar(fix)+'.':''}</p>
+ <div class="acts">${left?`<button class="btn main" data-act="left">${ans?'إكمال الأسئلة الباقية':'بدء الأسئلة'}</button>`:''}${bad.length?`<button class="btn${left?'':' main'}" data-act="wrong">${IC.re}إعادة الأسئلة الخاطئة (${ar(bad.length)})</button>`:''}${left?'':'<button class="btn" data-act="back">العودة إلى الأسئلة</button>'}${ans?'<button class="btn quiet" data-act="all">البدء من جديد</button>':''}</div></div></section>`
+ +(bad.length?`<div class="wh" id="wh"><h3>أسئلة تحتاج إلى مراجعة</h3><span>${qs(bad.length)}</span></div>${msg&&said.from?msg:''}<ol class="card miss">${bad.map(x=>{const i=L.indexOf(x);return `<li id="w${i}"><p class="topic">${sym(x.t)}<span>السؤال ${ar(i+1)}، ${T[x.t]}</span></p><p class="q">${fx(x.q)}</p>${x.mol?MOL:''}<dl class="pair"><div>${IC.no}<span><dt>إجابتك</dt><dd>${fx(x.o[x.v])}</dd></span></div><div>${IC.ok}<span><dt>الإجابة الصحيحة</dt><dd>${fx(x.o[x.a])}</dd></span></div></dl><p class="why">${fx(x.e)}</p><button class="btn" data-redo="${i}" aria-label="إعادة السؤال ${ar(i+1)}">${IC.re}إعادة هذا السؤال</button></li>`}).join('')}</ol>`
+ :ans?`<div class="card none">${IC.ok}<div>${msg&&said.from?msg:''}<p><b>قائمة الأخطاء فارغة.</b> ${left?'كل ما أُجيب عنه حتى الآن صحيح.':'لا يوجد سؤال يحتاج إلى إعادة.'}</p></div></div>`:'')
+ +`<h3>النتيجة حسب الموضوع</h3><ul class="card tops">${tops}</ul>`;
+ const to=said&&said.from&&bad.length&&$('wh');said=null;
+ $('main').querySelector('.q').focus({preventScroll:true});
+ if(to)to.scrollIntoView();else scrollTo(0,0)}
+
+/* ---------- التنقل ---------- */
+function show(list,i,focus){L=list;cur=i;shown=null;$('line').innerHTML=L.map((_,i)=>`<li><button data-i="${i}">${ar(i+1)}</button></li>`).join('');draw(focus)}
+function load(list){if(round)endRound();note=said=null;show(list,0)}
 const byTopic=()=>{const v=$('topic').value;return v===''?Q:Q.filter(x=>x.t===+v)};
-$('line').onclick=e=>{const b=e.target.closest('button');if(b){cur=+b.dataset.i;draw()}};
+$('line').onclick=e=>{const b=e.target.closest('button');if(b){cur=+b.dataset.i;note=null;draw('q')}};
 $('main').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
- if(d.o){L[cur].v=+d.o;draw('next')}
- else if(d.go){cur+=+d.go;draw('q')}
+ if(d.o){const x=L[cur];if(done(x))return;x.v=+d.o;delete x.fix;cheer(x);draw('next')}
+ else if(d.go){cur+=+d.go;note=null;draw('q')}
+ else if(d.redo)redo([L[+d.redo]],'one');
+ else if(d.act==='end'){cur=L.length;draw()}
  else if(d.act==='left'){cur=L.findIndex(x=>!done(x));draw('q')}
- else if(d.act==='wrong'){const w=L.filter(x=>done(x)&&x.v!==x.a);w.forEach(x=>delete x.v);load(w)}
- else{const a=byTopic();a.forEach(x=>delete x.v);load(a)}};
+ else if(d.act==='back'){cur=0;draw('q')}
+ else if(d.act==='wrong')redo(L.filter(isWrong),'');
+ else if(d.act==='all'){ /* ضغطتان حتى لا تُمسح الإجابات بالخطأ */
+  if(!d.sure){d.sure=1;b.textContent='تأكيد مسح الإجابات';return}
+  const a=byTopic();a.forEach(x=>{delete x.v;delete x.fix});streak=0;load(a)}};
 $('topic').innerHTML='<option value="">كل الموضوعات</option>'+T.map((t,i)=>`<option value="${i}">${t}</option>`).join('');
 $('topic').onchange=()=>load(byTopic());
+/* السمة: يُحفظ اختيارها فقط */
+const root=document.documentElement;
+function theme(t){root.dataset.theme=t;document.querySelectorAll('#themes button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===t));document.querySelector('meta[name=theme-color]').content=getComputedStyle(root).getPropertyValue('--bg').trim()}
+$('themes').onclick=e=>{const b=e.target.closest('button');if(!b)return;root.classList.add('shift');theme(b.dataset.t);setTimeout(()=>root.classList.remove('shift'),450);try{localStorage.setItem('chem-theme',b.dataset.t)}catch(e){}};
+theme(root.dataset.theme);
+/* إطار التركيز يظهر مع لوحة المفاتيح فقط */
+addEventListener('keydown',e=>{if(!e.metaKey&&!e.ctrlKey&&!e.altKey)root.dataset.keys=''},true);
+addEventListener('pointerdown',()=>delete root.dataset.keys,true);
 load(Q);
 </script>
 </body>
