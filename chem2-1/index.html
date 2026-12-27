@@ -16,6 +16,7 @@
 /* ---------- الأساس ---------- */
 *{box-sizing:border-box}
 [hidden]{display:none!important}
+#seen{margin-top:14px;text-align:center;font-size:14px;line-height:1.6;color:var(--mute)}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.75 "IBM Plex Sans Arabic","Geeza Pro",Tahoma,Arial,sans-serif;-webkit-tap-highlight-color:transparent}
 h1,h2,h3,p,ul,ol,dl,dd{margin:0;padding:0}ul,ol{list-style:none}
@@ -220,6 +221,7 @@ h3{font-size:23px;font-weight:700;line-height:1.5;margin:28px 0 10px}
 <main id="main"></main>
 <div class="mole" id="mole"></div>
 </div>
+<footer id="seen" hidden></footer>
 </div>
 <script>
 /* الصيغ بين علامتي $ : _ للأسفل و ^ للأعلى.
@@ -544,6 +546,12 @@ theme(root.dataset.theme);
 addEventListener('keydown',e=>{if(!e.metaKey&&!e.ctrlKey&&!e.altKey)root.dataset.keys=''},true);
 addEventListener('pointerdown',()=>delete root.dataset.keys,true);
 load(Q);
+/* عداد الأجهزة: يُحسب كل جهاز مرة واحدة، ولا يُرسل شيء عن الطالب. إن تعذر الاتصال يبقى مخفيًا والتدريب يعمل */
+(async()=>{let first=false;try{first=!localStorage.getItem('chem2-1-seen')}catch(e){}
+ try{const r=await fetch('https://znisbyqyygdholobhohu.supabase.co/rest/v1/rpc/review_drill_visit',{method:'POST',headers:{apikey:'sb_publishable_nynp0rDSZ91lCG4xhndULg_EDANOER5','Content-Type':'application/json'},body:JSON.stringify({p_new:first})});
+  const n=r.ok&&await r.json();if(!(n>0))return;
+  if(first)try{localStorage.setItem('chem2-1-seen','1')}catch(e){}
+  $('seen').textContent='عدد الأجهزة التي فتحت التدريب: '+ar(n);$('seen').hidden=false}catch(e){}})();
 </script>
 </body>
 </html>
