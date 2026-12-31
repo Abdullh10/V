@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="day">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#e6eef0">
+<title>تدريب مراجعة كيمياء ٣</title>
+<script>try{const t=localStorage.getItem('chem-theme');if(/^(day|olive|night)$/.test(t))document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* ---------- السمات الثلاث ---------- */
+:root{--bg:#e6eef0;--paper:#fff;--ink:#14272d;--mute:#4a6068;--line:#c4d3d7;--edge:#6f868d;--main:#0a5868;--onmain:#fff;--mainh:#07434f;--soft:#dcebee;--fill:#a5d0d6;--ok:#136038;--onok:#fff;--okbg:#def1e5;--no:#a3281f;--nobg:#fbe7e4;--acc:#ad6500;--shade:0 1px 2px rgba(20,50,60,.06),0 10px 28px -14px rgba(20,50,60,.22);color-scheme:light}
+[data-theme=olive]{--bg:#e3e7d3;--paper:#f8f9f0;--ink:#24291a;--mute:#535940;--line:#c5cbae;--edge:#7a8160;--main:#4b581c;--onmain:#fff;--mainh:#394414;--soft:#e6eacf;--fill:#c0cc8c;--ok:#17603f;--okbg:#d9ecda;--no:#98301f;--nobg:#f6e0d6;--acc:#a05c06;--shade:0 1px 2px rgba(50,55,25,.06),0 10px 28px -14px rgba(50,55,25,.24)}
+[data-theme=night]{--bg:#0f1c21;--paper:#182a31;--ink:#e2ebec;--mute:#a3b6ba;--line:#344a51;--edge:#6d868d;--main:#84c9d0;--onmain:#08262c;--mainh:#a5dbe0;--soft:#223b43;--fill:#2f6570;--ok:#84d4a4;--onok:#0a2a19;--okbg:#1b3c2d;--no:#f4a79c;--nobg:#452a26;--acc:#e8b550;--shade:0 10px 28px -14px rgba(0,0,0,.6);color-scheme:dark}
+/* ---------- الأساس ---------- */
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.75 "IBM Plex Sans Arabic","Geeza Pro",Tahoma,Arial,sans-serif;-webkit-tap-highlight-color:transparent}
+h1,h2,h3,p,ul,ol,dl,dd{margin:0;padding:0}ul,ol{list-style:none}
+button,select{font:inherit;color:inherit;touch-action:manipulation}
+button{cursor:pointer}
+:focus{outline:0}
+[data-keys] :focus-visible{outline:2px solid var(--main);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.wrap{max-width:1180px;margin:auto;padding:0 max(16px,env(safe-area-inset-right)) calc(92px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+/* ---------- الترويسة ---------- */
+header{display:grid;grid-template-columns:1fr auto;gap:8px 12px;align-items:center;padding:14px 0 12px}
+h1{grid-column:1/-1;font-size:23px;font-weight:700;line-height:1.4;display:flex;align-items:center;gap:10px}
+h1 svg{width:30px;height:30px;color:var(--main);flex:none}
+.cn{font-family:"IBM Plex Sans Arabic","Geeza Pro",Tahoma,sans-serif}
+.pick{position:relative;display:block;min-width:0}
+.pick::after{content:"";position:absolute;left:18px;top:50%;width:8px;height:8px;margin-top:-7px;border:solid var(--main);border-width:0 2px 2px 0;transform:rotate(45deg);pointer-events:none}
+select{-webkit-appearance:none;appearance:none;width:100%;height:46px;background:var(--paper);border:1px solid var(--edge);border-radius:10px;padding:0 16px 0 40px;font-weight:500;text-overflow:ellipsis;cursor:pointer}
+.themes{display:flex;border:1px solid var(--edge);border-radius:10px;height:46px;background:var(--paper);overflow:hidden}
+.themes button{display:flex;align-items:center;justify-content:center;gap:8px;min-width:44px;height:44px;padding:0 9px;border:0;background:none;font-size:15px;color:var(--mute)}
+.themes button+button{border-right:1px solid var(--line)}
+.themes i{width:22px;height:22px;border-radius:50%;border:1px solid var(--edge);background:linear-gradient(90deg,var(--b) 50%,var(--a) 50%);flex:none}
+.themes button[aria-pressed=true]{background:var(--soft);color:var(--ink);font-weight:700}
+.themes button[aria-pressed=true] i{box-shadow:0 0 0 2px var(--soft),0 0 0 3.5px var(--main)}
+.themes span{display:none}
+/* ---------- تخطيط الصفحة ---------- */
+.deck{display:grid;grid-template-columns:1fr auto;grid-template-areas:"cnt oct" "score oct" "tube tube" "time time" "main main";column-gap:14px;align-items:center}
+#cnt{grid-area:cnt;font-size:22px;font-weight:700;line-height:1.35}
+#score{grid-area:score;color:var(--mute);font-size:15px;line-height:1.5}
+.oct{grid-area:oct;display:flex;align-items:center;gap:12px}
+.oct svg{width:54px;height:54px;flex:none;overflow:visible}
+.oct text{font-size:25px;font-weight:700;fill:var(--ink)}
+.oct circle{fill:none;stroke:var(--edge);stroke-width:1.5;transition:fill .25s,stroke .25s}
+.oct .nuc{fill:var(--soft);stroke:none}
+.oct circle.on{fill:var(--acc);stroke:var(--acc)}
+.oct .last{animation:pop .45s cubic-bezier(.3,1.6,.6,1)}
+.oct p{display:none}
+.tube{grid-area:tube;position:relative;height:12px;margin-top:10px;border:1.5px solid var(--edge);border-radius:7px;background:var(--paper)}
+.tube b{position:absolute;top:1.5px;bottom:1.5px;right:1.5px;width:calc((100% - 3px)*var(--p,0));border-radius:5px;background:var(--main);transition:width .5s ease}
+.tube i{position:absolute;top:-1.5px;bottom:-1.5px;width:1.5px;background:var(--edge)}
+.tube span{display:none}
+.mole{display:none}.mole ul{display:none}
+main{grid-area:main;min-width:0;align-self:start}
+/* ---------- الخط الزمني: ذرات تربطها روابط ---------- */
+.time{grid-area:time;min-width:0;overflow-x:auto;scrollbar-width:none;margin:6px -16px 6px;padding:5px 0 8px;-webkit-mask:linear-gradient(90deg,transparent,#000 28px calc(100% - 28px),transparent);mask:linear-gradient(90deg,transparent,#000 28px calc(100% - 28px),transparent)}
+.time::-webkit-scrollbar{display:none}
+.time ol{display:flex;padding:0 20px;width:max-content;margin:0 auto}
+.time li{position:relative;padding:0 3px;isolation:isolate}
+.time li::before{content:"";position:absolute;z-index:-2;top:50%;right:0;left:0;height:2px;margin-top:-1px;background:var(--edge)}
+.time li:first-child::before{right:50%}.time li:last-child::before{left:50%}.time li:only-child::before{display:none}
+.time button{position:relative;display:block;width:44px;height:44px;border:0;background:none;font-size:15px;font-weight:500;padding:0;line-height:44px}
+.time button::before{content:"";position:absolute;z-index:-1;inset:4px;border-radius:50%;border:1.5px solid var(--edge);background:var(--paper);transition:background .2s}
+.time button.ok{color:var(--onok)}.time button.ok::before{background:var(--ok);border-color:var(--ok)}
+.time button.no{color:var(--no);font-weight:700}.time button.no::before{background:var(--nobg);border:2px solid var(--no)}
+.time button.ok::after,.time button.no::after{content:"";position:absolute;bottom:-5px;left:13.5px;width:17px;height:17px;border-radius:50%;border:2px solid var(--bg);background:var(--no)}
+.time button.no::after{background:linear-gradient(45deg,transparent 44%,var(--bg) 44% 56%,transparent 56%) center/8px 8px no-repeat,linear-gradient(-45deg,transparent 44%,var(--bg) 44% 56%,transparent 56%) center/8px 8px no-repeat,var(--no)}
+.time button.ok::after{background:linear-gradient(-45deg,transparent 44%,var(--bg) 44% 58%,transparent 58%) 5px 3px/7px 7px no-repeat,linear-gradient(45deg,transparent 40%,var(--bg) 40% 62%,transparent 62%) 2px 6px/4px 4px no-repeat,var(--ok)}
+.time button[aria-current]{font-weight:700}
+.time button[aria-current]::before{inset:3px;box-shadow:0 0 0 2px var(--bg),0 0 0 4.5px var(--main);border-color:var(--main)}
+/* ---------- بطاقة السؤال ---------- */
+.card{background:var(--paper);border-radius:16px;padding:18px 16px 20px;box-shadow:var(--shade)}
+.topic{display:flex;align-items:center;gap:10px;color:var(--mute);font-size:15px;font-weight:500;margin-bottom:10px}
+.sym{display:grid;place-items:center;flex:none;width:46px;height:40px;background:var(--soft);color:var(--main);font-weight:700;font-size:15px;line-height:1;direction:ltr;clip-path:polygon(22% 0,78% 0,100% 50%,78% 100%,22% 100%,0 50%)}
+.q{font-size:20px;font-weight:500;line-height:1.7;margin-bottom:16px;text-wrap:pretty}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:14px;align-items:center;text-align:right;width:100%;background:var(--paper);border:1.5px solid var(--edge);border-radius:12px;padding:8px 10px;min-height:56px;transition:background .18s,border-color .18s,transform .12s}
+.opt>span{flex:1;min-width:0}
+.opt em{display:grid;place-items:center;flex:none;width:36px;height:36px;border-radius:9px;background:var(--soft);color:var(--main);font-style:normal;font-weight:700;line-height:1}
+.opt em svg{width:20px;height:20px}
+.opt small{flex:none;font-size:14px;font-weight:700}
+.opt:active:enabled{transform:scale(.99)}
+.opt:disabled{cursor:default;color:var(--mute);border-color:var(--line)}
+.opt.good{border-color:var(--ok);background:var(--okbg);color:var(--ink)}.opt.good em{background:var(--ok);color:var(--onok)}.opt.good small{color:var(--ok)}
+.opt.bad{border-color:var(--no);background:var(--nobg);color:var(--ink)}.opt.bad em{background:var(--no);color:var(--onok)}.opt.bad small{color:var(--no)}
+.f{direction:ltr;unicode-bidi:isolate;display:inline-block;max-width:100%}
+sub,sup{font-size:.72em;line-height:0}
+.fb{margin-top:14px;padding:12px 16px;border-radius:12px;animation:rise .3s ease both}
+.fb.good{background:var(--okbg)}.fb.bad{background:var(--nobg)}
+.fb p:first-child{font-weight:500}.fb.good b{color:var(--ok)}.fb.bad b{color:var(--no)}
+.cheer{display:flex;align-items:center;gap:12px;margin-top:10px;padding:8px 4px 0;font-weight:500;line-height:1.6;animation:rise .4s .12s ease both}
+.cheer svg{width:46px;height:46px;flex:none;overflow:visible}
+.cheer polygon{fill:none;stroke:var(--line);stroke-width:4;stroke-linejoin:round}
+.cheer polygon+polygon{stroke:var(--acc);stroke-dasharray:var(--p) 100;animation:trace .8s .2s ease both}
+.cheer text{font-size:14px;font-weight:700;fill:var(--ink)}
+/* ---------- الأزرار ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:6px 18px;border:1.5px solid var(--edge);border-radius:12px;background:var(--paper);color:var(--main);font-weight:500;line-height:1.4;transition:background .18s,border-color .18s}
+.btn svg{width:18px;height:18px;flex:none}
+.btn.main{background:var(--main);border-color:var(--main);color:var(--onmain);font-weight:700}
+.btn.quiet{border-color:transparent;background:none}
+.btn:disabled{opacity:.45;cursor:default}
+.nav{position:fixed;z-index:3;bottom:0;right:0;left:0;display:flex;gap:8px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line)}
+.nav .btn{padding:6px 12px}.nav [data-go="1"]{flex:1.5}.nav [data-go="-1"]{flex:1}
+@media(hover:hover){.opt:hover:enabled{border-color:var(--main);background:var(--soft)}.btn:hover:enabled{background:var(--soft)}.btn.main:hover:enabled{background:var(--mainh);border-color:var(--mainh)}.time button:hover:not(.ok,.no)::before{background:var(--soft)}.themes button:hover{background:var(--soft)}}
+/* ---------- رسوم الأسئلة ---------- */
+.bx{display:inline-flex;direction:ltr;vertical-align:middle}.bx i{font-style:normal;width:42px;height:36px;display:grid;place-items:center;border:1.5px solid currentColor;line-height:1}.bx i+i{border-left:0}
+.lw{display:block;width:124px}
+.mol{display:block;margin:0 0 16px;width:190px;border-radius:12px}
+[data-theme=night] .mol{background:#e7f0f1;padding:8px 12px;width:206px}
+/* ---------- النتيجة ---------- */
+.end .oct,.end .tube,.end .mole{display:none}
+.end #cnt{font-size:26px}
+.hero{position:relative;overflow:hidden;display:grid;gap:8px 32px;justify-items:center;padding:24px 18px}
+.hero>div:not(.bub){width:100%;position:relative}
+.hero .mol7{width:min(230px,66vw)}.hero>.mol7,.hero>div:not(.bub){position:relative;z-index:1}
+.mol7{display:block;overflow:visible}
+.mol7 polygon{fill:var(--paper);stroke:var(--main);stroke-width:2.5;stroke-linejoin:round}
+.mol7 .lv{fill:var(--fill);transform-box:fill-box;transform-origin:50% 100%;transform:scaleY(var(--v));transition:transform .6s ease}
+.mol7 .rim{fill:none}
+.mol7 .now .rim{stroke:var(--acc);stroke-width:4.5}
+.mol7 text{font:700 17px "IBM Plex Sans Arabic",Arial,sans-serif;fill:var(--ink)}
+.hero .lv{animation:fillup .9s calc(var(--i)*.09s + .15s) ease both}
+.big{font-size:30px;font-weight:700;line-height:1.4}
+.q.sum{font-size:20px;margin:2px 0 6px}
+.hero p{color:var(--mute)}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.acts .btn{flex:1 1 auto}
+.note{background:var(--soft);border-radius:12px;padding:10px 16px;margin-bottom:12px;font-weight:500}
+.hero .note{color:var(--ink);margin:0 0 14px}
+h3{font-size:23px;font-weight:700;line-height:1.5;margin:28px 0 10px}
+.tops{display:grid;gap:4px 28px}
+.tops li{display:grid;grid-template-columns:46px 1fr auto;gap:0 12px;align-items:center;padding:8px 0;line-height:1.5}
+.tops small{color:var(--mute);font-size:16px}
+.tops .sym{grid-row:span 2}
+.bar{grid-column:2/-1;height:6px;border-radius:3px;background:var(--line);overflow:hidden}
+.bar b{display:block;height:100%;border-radius:3px;background:var(--main)}
+.wh{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;justify-content:space-between;margin:28px 0 10px}.wh h3{margin:0}
+.miss{padding:4px 16px}
+.miss li{padding:18px 0 20px;scroll-margin-top:12px}
+.miss li+li{border-top:1px solid var(--line)}
+.miss .topic{margin-bottom:6px}
+.miss .q{font-size:19px;margin-bottom:12px}
+.pair{display:grid;gap:8px}
+.pair>div{display:flex;gap:12px;align-items:center;border-radius:10px;padding:8px 12px;background:var(--nobg)}
+.pair>div+div{background:var(--okbg)}
+.pair svg.ic{width:22px;height:22px;flex:none;color:var(--no)}.pair div+div svg.ic{color:var(--ok)}
+.pair dt{font-size:14px;color:var(--mute);line-height:1.4}.pair dd{font-weight:500;line-height:1.6}
+.miss .why{margin:10px 0 12px}
+.none{display:flex;gap:16px;align-items:center;margin-top:12px}
+.none svg{width:44px;height:44px;flex:none;color:var(--ok)}
+.bub{position:absolute;inset:0;pointer-events:none}
+.bub i{position:absolute;bottom:-20px;right:var(--x);width:var(--s);height:var(--s);border-radius:50%;border:2px solid var(--main);opacity:0;animation:up 3s var(--d) ease-in both}
+.bub i:nth-child(3n){border:0;max-width:9px;max-height:9px;background:var(--acc)}.bub i:nth-child(4n){border-color:var(--ok)}
+@keyframes up{0%{opacity:0;transform:translate(0,0)}15%{opacity:.75}70%{opacity:.5}100%{opacity:0;transform:translate(var(--w),-440px)}}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}}
+@keyframes pop{from{transform:scale(0)}}.oct circle{transform-box:fill-box;transform-origin:center}
+@keyframes trace{from{stroke-dasharray:0 100}}
+@keyframes fillup{from{transform:scaleY(0)}}
+.shift,.shift *,.shift *::before{transition:background-color .35s,border-color .35s,color .35s,fill .35s,stroke .35s!important}
+/* ---------- الشاشات الأوسع ---------- */
+@media(min-width:720px){
+ .wrap{padding-bottom:16px;padding-right:28px;padding-left:28px;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+ header{grid-template-columns:1fr minmax(200px,270px) auto;padding:14px 0 8px}
+ h1{grid-column:auto;font-size:25px}h1 svg{width:34px;height:34px}
+ .themes button{padding:0 12px}
+ .deck{flex:1;grid-template-columns:minmax(0,1fr) 208px;grid-template-rows:auto auto auto auto auto 1fr;grid-template-areas:"time time" "main cnt" "main score" "main tube" "main oct" "main mole";column-gap:28px}
+ .time{margin:0 -28px 8px}.time ol{padding:0 28px}
+ #cnt{font-size:25px}#score{font-size:16px}
+ .tube{height:14px;margin:12px 0 26px}
+ .tube span{display:block;position:absolute;top:15px;transform:translateX(50%);font-size:12.5px;color:var(--mute);line-height:1.5}
+ .oct{padding:10px 0 12px}
+ .oct svg{width:66px;height:66px}.oct p{display:block;font-size:15px;line-height:1.55;color:var(--mute)}
+ .mole{grid-area:mole;display:block;align-self:start;padding-top:6px}
+ .mole p{font-size:14px;line-height:1.6;color:var(--mute);margin-top:8px}
+ main{align-self:stretch;display:flex;flex-direction:column}
+ .deck:not(.end) .card{flex:1;padding:24px 30px 26px}
+ .q{font-size:23px;margin-bottom:18px}
+ .opt{font-size:19px;min-height:62px;padding:10px 14px}.opt em{width:40px;height:40px}
+ .nav{position:sticky;padding:12px 0 4px;border:0;justify-content:space-between}
+ .nav .btn{padding:6px 24px;min-width:130px}.nav [data-go="1"]{flex:none;min-width:190px}.nav [data-go="-1"]{flex:none}
+ .deck.end{grid-template-columns:1fr auto;grid-template-rows:auto auto 1fr;grid-template-areas:"cnt score" "time time" "main main"}
+ .end main{display:block}
+ .hero{grid-template-columns:auto 1fr;align-items:center;justify-items:start;padding:28px 36px}.hero .mol7{width:240px}
+ .big{font-size:36px}.acts .btn{flex:none}
+ .tops{grid-template-columns:1fr 1fr}
+ .tops.card,.miss{padding:12px 30px}.pair{grid-template-columns:1fr 1fr}
+}
+@media(min-width:900px){.themes span{display:inline}.deck:not(.end){grid-template-columns:minmax(0,1fr) 232px}}
+@media(min-width:1150px){.deck:not(.end){grid-template-columns:minmax(0,1fr) 264px;column-gap:40px}.deck:not(.end) .card{padding:30px 40px}}
+@media(min-width:720px) and (min-height:950px){.q{font-size:26px;margin-bottom:24px}.miss .q{font-size:20px;margin-bottom:12px}.q.sum{font-size:22px;margin:2px 0 6px}.opts{gap:14px}.opt{min-height:76px;font-size:21px}.fb{font-size:19px;padding:16px 20px;margin-top:20px}.deck:not(.end) .card{flex:0 1 auto;min-height:620px}}
+/* آيباد بالوضع الرأسي: البطاقة بعرض الصفحة ومفتاح الموضوعات أسفلها */
+@media(min-width:720px) and (min-height:950px) and (orientation:portrait){
+ .deck:not(.end){grid-template-columns:minmax(0,1fr) auto;grid-template-rows:repeat(5,auto) 1fr;grid-template-areas:"cnt oct" "score oct" "tube tube" "time time" "main main" "mole mole"}
+ .deck:not(.end) #cnt{font-size:28px}.oct{padding:4px 0 0}.time{margin-top:2px}
+ .deck:not(.end) .card{min-height:max(440px,calc(100dvh - 640px));padding:28px 36px}
+ .deck:not(.end) .mole{display:grid;grid-template-columns:230px 1fr;gap:36px;align-items:center;padding-top:22px;align-self:start}
+ .mole p{margin:0 0 8px;font-size:16px}
+ .mole ul{display:grid;grid-template-columns:1fr 1fr;gap:6px 20px;font-size:16px}
+ .mole li{display:flex;align-items:center;gap:10px;line-height:1.4}.mole .sym{background:var(--paper)}.mole .now{font-weight:700}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.bub{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><h1><svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M17 3 29 10V24L17 31 5 24V10Z"/><path d="M17 8.5 24.4 12.8M24.4 21.2 17 25.5M9.6 21.2V12.8"/></svg><span>تدريب مراجعة كيمياء <span class="cn">٣</span></span></h1>
+<div class="pick"><select id="topic" aria-label="اختر الموضوع"></select></div>
+<div class="themes" id="themes" role="group" aria-label="ألوان الصفحة"><button data-t="day" title="نهاري" aria-label="نهاري" style="--a:#e6eef0;--b:#0a5868"><i></i><span>نهاري</span></button><button data-t="olive" title="زيتوني" aria-label="زيتوني" style="--a:#e3e7d3;--b:#6b7a2c"><i></i><span>زيتوني</span></button><button data-t="night" title="ليلي" aria-label="ليلي" style="--a:#84c9d0;--b:#0f1c21"><i></i><span>ليلي</span></button></div></header>
+<div class="deck" id="deck">
+<nav class="time" id="time" aria-label="الخط الزمني للأسئلة"><ol id="line"></ol></nav>
+<b id="cnt"></b><span id="score"></span>
+<div class="tube" id="tube" role="img"><b></b><i style="right:25%"></i><i style="right:50%"></i><i style="right:75%"></i><span style="right:25%">٢٥٪</span><span style="right:50%">٥٠٪</span><span style="right:75%">٧٥٪</span></div>
+<div class="oct" id="oct" role="img"><svg viewBox="0 0 66 66" aria-hidden="true"></svg><p></p></div>
+<main id="main"></main>
+<div class="mole" id="mole"></div>
+</div>
+</div>
+<script>
+/* الصيغ بين علامتي $ : _ للأسفل و ^ للأعلى.
+   [الموضوع, السؤال, الخيارات, رقم الصحيح, التوضيح] */
+const T=["أنواع المخاليط","تركيز المحاليل","العوامل المؤثرة في الذوبان","الخواص الجامعة","الأحماض والقواعد","قوة الأحماض والقواعد","الرقم الهيدروجيني","التعادل والمعايرة","الأكسدة والاختزال","وزن معادلات الأكسدة والاختزال","الخلايا الجلفانية","البطاريات والتآكل","التحليل الكهربائي"];
+const M=[
+[0,"أي المخاليط الآتية تترسب جسيماته إذا تُرك دون تحريك؟",["المعلق","الغروي","المحلول"],0,"جسيمات المعلق كبيرة (أكبر من $1000 nm$) فتترسب مع الوقت."],
+[0,"يُصنف الحليب من المخاليط الغروية على أنه:",["رغوة","هباء جوي سائل","مستحلب"],2,"المستحلب سائل منتشر في سائل، مثل الحليب."],
+[0,"أي مما يأتي <b>لا</b> يُظهر تأثير تندال؟",["الضباب","محلول السكر في الماء","الحليب"],1,"جسيمات المحلول أصغر من أن تشتت الضوء. أما الضباب والحليب فمخلوطان غرويان."],
+[0,"الحركة العشوائية العنيفة لجسيمات المخلوط الغروي تسمى:",["تأثير تندال","الخاصية الأسموزية","الحركة البراونية"],2,"لاحظها روبرت براون، وتنتج من تصادم جسيمات الوسط مع الجسيمات المنتشرة."],
+[0,"أي مما يأتي مثال على محلول صلب – صلب؟",["السبائك","مملغم الأسنان","الماء المالح"],0,"السبيكة فلزات صلبة ممتزجة. ومملغم الأسنان سائل (زئبق) في صلب، والماء المالح صلب في سائل."],
+[0,"مزيج من مادتين أو أكثر تحتفظ فيه كل مادة بخواصها الأصلية يسمى:",["مركبًا","مخلوطًا","عنصرًا"],1,"المخلوط مزيج فيزيائي. أما في المركب فتتحد العناصر كيميائيًا وتتغير خواصها."],
+[0,"المخلوط الذي تمتزج مكوناته بانتظام ولا يمكن التمييز بينها هو المخلوط:",["المعلق","الغروي","المتجانس"],2,"المخلوط المتجانس هو المحلول. والمعلق والغروي غير متجانسين."],
+[0,"مخلوط تتراوح أقطار جسيماته بين $1 nm$ و $1000 nm$ ولا تترسب:",["معلق","غروي","محلول"],1,"جسيمات المحلول أصغر من $1 nm$، وجسيمات المعلق أكبر من $1000 nm$."],
+[0,"تُصنف الأحجار الكريمة الملونة ضمن المخاليط:",["الغروية","المتجانسة","المعلقة"],0,"هي مخلوط غروي من نوع صلب في صلب."],
+[0,"ترسب جسيمات المخلوط المعلق عند تركه دون تحريك مدة من الزمن يسمى:",["التقطير","الترويق","الترشيح"],1,"في الترويق تترسب الجسيمات وحدها. والترشيح فصل بورق ترشيح، والتقطير فصل باختلاف درجات الغليان."],
+[0,"أي مما يأتي مثال على محلول غازي؟",["الهواء الجوي","محلول الملح","الفولاذ"],0,"الهواء غازات ذائبة في غاز. ومحلول الملح سائل، والفولاذ محلول صلب."],
+[0,"الخاصية التي تُستعمل للتمييز بين المحلول والمخلوط الغروي هي:",["الضغط الأسموزي","قانون هنري","تأثير تندال"],2,"المخلوط الغروي يشتت الضوء فيظهر مساره، والمحلول لا يشتته."],
+[0,"تبقى الجسيمات الغروية منتشرة ولا تترسب بسبب:",["كبر حجمها وزيادة كتلتها","ذوبانها التام في وسط الانتشار","الحركة البراونية وتنافر طبقاتها المشحونة"],2,"تتكون حول الجسيمات طبقات مشحونة تتنافر، وتبقيها الحركة البراونية منتشرة."],
+[0,"تصعب القيادة في الضباب باستعمال الأنوار العالية لأن قطرات الضباب:",["تمتص الضوء كله","تشتت الضوء","تمرر الضوء دون تشتيت"],1,"الضباب مخلوط غروي، فيشتت الضوء بتأثير تندال ويرتد جزء منه نحو السائق."],
+[1,"ما مولارية محلول حجمه $2 L$ يحتوي على $0.5 mol$ من المذاب؟",["$0.25 M$","$1 M$","$4 M$"],0,"$M = 0.5 / 2 = 0.25 M$"],
+[1,"ما حجم محلول تركيزه $2 M$ اللازم لتحضير $0.4 L$ من محلول تركيزه $0.5 M$؟",["$0.2 L$","$1.6 L$","$0.1 L$"],2,"$V_1 = M_2V_2 / M_1 = (0.5 × 0.4) / 2 = 0.1 L$"],
+[1,"المولالية هي عدد مولات المذاب في:",["$1 kg$ من المذيب","$1 L$ من المحلول","$1 kg$ من المحلول"],0,"المولالية تُحسب بكتلة المذيب، أما المولارية فبحجم المحلول."],
+[1,"ما مولالية محلول يحتوي على $0.2 mol$ من المذاب في $500 g$ من الماء؟",["$0.1 m$","$0.4 m$","$2.5 m$"],1,"$500 g = 0.5 kg$ <br>$m = 0.2 / 0.5 = 0.4 m$"],
+[1,"إذا كان الكسر المولي للمذاب في محلول من مادتين $0.15$، فالكسر المولي للمذيب:",["$0.15$","$0.85$","$1.15$"],1,"مجموع الكسور المولية يساوي $1$، إذن $1 - 0.15 = 0.85$"],
+[1,"المذيب في المشروبات الغازية هو:",["ثاني أكسيد الكربون","السكر","الماء"],2,"الماء هو المكون الأكثر كمية، وفيه يذوب السكر وغاز ثاني أكسيد الكربون."],
+[1,"لتقليل تركيز محلول نزيد كمية:",["المذيب","المذاب","المحلول القياسي"],0,"هذا هو التخفيف: يزيد حجم المذيب ولا يتغير عدد مولات المذاب."],
+[1,"نسبة كتلة المذاب إلى كتلة المحلول مضروبة في $100$ هي:",["النسبة المئوية بالكتلة","النسبة المئوية بالحجم","الكسر المولي"],0,"لاحظ أن المقام كتلة المحلول كله وليس كتلة المذيب."],
+[1,"ما النسبة المئوية بالكتلة لمحلول يحتوي على $20 g$ من $NaCl$ في $400 g$ من الماء؟",["$5.00%$","$4.76%$","$10.0%$"],1,"كتلة المحلول: $20 + 400 = 420 g$ <br>$(20 / 420) × 100 = 4.76%$"],
+[1,"محلول من $CaCl_2$ نسبته المئوية بالكتلة $2.62%$ يحتوي على $50 g$ من المذاب، فما كتلة المحلول؟",["$131 g$","$1858.4 g$","$1908.4 g$"],2,"$50 / 0.0262 = 1908.4 g$ <br>أما $1858.4 g$ فهي كتلة المذيب وحده."],
+[1,"استُعمل $18 mL$ من الميثانول لتحضير محلول مائي تركيزه $15%$ بالحجم، فما حجم المحلول؟",["$138 mL$","$270 mL$","$120 mL$"],2,"$18 / 0.15 = 120 mL$"],
+[1,"عدد مولات المذاب في لتر واحد من المحلول هو:",["المولارية","المولالية","الكسر المولي"],0,"المولارية $M$: عدد المولات لكل لتر من المحلول."],
+[1,"ما مولارية محلول يحتوي على $2.0 g$ من $ZnCl_2$ في $500 mL$ من المحلول؟ $(Zn = 65 , Cl = 35.5)$",["$0.015 M$","$0.029 M$","$0.29 M$"],1,"الكتلة المولية: $65 + 2(35.5) = 136 g/mol$ <br>$n = 2.0 / 136 = 0.0147 mol$ <br>$M = 0.0147 / 0.500 = 0.029 M$"],
+[1,"ما مولارية محلول يحتوي على $5.1 g$ من $C_6H_{12}O_6$ في $100.5 mL$ من المحلول؟ $(C = 12 , H = 1 , O = 16)$",["$0.028 M$","$0.28 M$","$2.8 M$"],1,"الكتلة المولية $180 g/mol$ <br>$n = 5.1 / 180 = 0.0283 mol$ <br>$M = 0.0283 / 0.1005 = 0.28 M$"],
+[1,"ما كتلة $Ca(OH)_2$ اللازمة لتحضير $1.5 L$ من محلول تركيزه $0.25 M$؟ $(Ca = 40 , O = 16 , H = 1)$",["$27.75 g$","$18.5 g$","$21.4 g$"],0,"$n = 0.25 × 1.5 = 0.375 mol$ <br>الكتلة: $0.375 × 74 = 27.75 g$"],
+[1,"خُفف $0.5 L$ من محلول $HCl$ تركيزه $5 M$ إلى $2 L$، فما كتلة $HCl$ في المحلول؟ $(H = 1 , Cl = 35.5)$",["$45.6 g$","$365 g$","$91.25 g$"],2,"التخفيف لا يغير عدد المولات: $n = 5 × 0.5 = 2.5 mol$ <br>الكتلة: $2.5 × 36.5 = 91.25 g$"],
+[1,"ما حجم محلول $CaCl_2$ القياسي تركيزه $2 M$ اللازم لتحضير $0.5 L$ من محلول تركيزه $0.3 M$؟",["$85 mL$","$75 mL$","$300 mL$"],1,"$V_1 = (0.3 × 0.5) / 2 = 0.075 L = 75 mL$"],
+[1,"ما مولالية محلول يحتوي على $3 mol$ من $NaF$ في $5 kg$ من الماء؟",["$0.6 m$","$1.7 m$","$15 m$"],0,"$m = 3 / 5 = 0.6 m$"],
+[1,"ما مولالية محلول يحتوي على $332.5 g$ من $MgCl_2$ في $17.2 kg$ من الماء؟ (الكتلة المولية $95 g/mol$)",["$3.5 m$","$0.02 m$","$0.2 m$"],2,"$n = 332.5 / 95 = 3.5 mol$ <br>$m = 3.5 / 17.2 = 0.2 m$"],
+[1,"نسبة عدد مولات المذاب أو المذيب إلى عدد المولات الكلي هي:",["المولالية","الكسر المولي","المولارية"],1,"الكسر المولي $X$ نسبة ليس لها وحدة."],
+[1,"ما الكسر المولي للإيثانول في محلول يحتوي على $3 mol$ منه و $6 mol$ من الماء؟",["$0.50$","$0.67$","$0.33$"],2,"$X = 3 / (3 + 6) = 0.33$"],
+[2,"أي المواد الآتية أكثر ذوبانًا في الماء؟",["$NaCl$","الزيت","$I_2$"],0,"المذيب يذيب شبيهه: الماء قطبي فيذيب المركب الأيوني، والزيت واليود غير قطبيين."],
+[2,"ذوبان نترات البوتاسيوم في الماء يجعل الوعاء باردًا لأنه:",["طارد للطاقة","ماص للطاقة","لا يصاحبه تغير في الطاقة"],1,"الذوبان الماص يأخذ الطاقة من الوسط المحيط فيبرد الوعاء."],
+[2,"تزداد ذائبية الغاز في السائل عند:",["خفض الضغط ورفع الحرارة","ثبات الضغط ورفع الحرارة","زيادة الضغط وخفض الحرارة"],2,"لذلك تُحفظ المشروبات الغازية باردة ومغلقة تحت ضغط."],
+[2,"ذائبية غاز $0.6 g/L$ عند ضغط $30 kPa$، فكم تصبح عند $90 kPa$ بثبات درجة الحرارة؟",["$1.8 g/L$","$0.2 g/L$","$5.4 g/L$"],0,"قانون هنري: $S_2 = (0.6 × 90) / 30 = 1.8 g/L$"],
+[2,"المحلول الذي يحتوي على مذاب أكثر مما في المحلول المشبع عند درجة الحرارة نفسها:",["غير مشبع","فوق مشبع","مخفف"],1,"المحلول المشبع يحوي أكبر كمية ذائبة ممكنة، وفوق المشبع يحوي أكثر منها."],
+[3,"تعتمد الخواص الجامعة للمحاليل على:",["عدد جسيمات المذاب","طبيعة المذاب","لون المحلول"],0,"هي تتأثر بعدد الجسيمات لا بنوعها."],
+[3,"أي المحاليل الآتية أعلى في درجة الغليان إذا تساوت في المولالية؟",["$NaCl$","السكروز","$AlCl_3$"],2,"$AlCl_3$ ينتج $4$ أيونات، و $NaCl$ ينتج أيونين، والسكروز لا يتأين."],
+[3,"إضافة مذاب غير متطاير إلى مذيب نقي تؤدي إلى:",["خفض درجة تجمده","رفع ضغطه البخاري","خفض درجة غليانه"],0,"ينخفض الضغط البخاري ودرجة التجمد، وترتفع درجة الغليان."],
+[3,"أي المواد الآتية لا يوصل محلولها المائي التيار الكهربائي؟",["$NaCl$","$HCl$","السكروز"],2,"السكروز مركب جزيئي يذوب دون أن ينتج أيونات."],
+[3,"في الخاصية الأسموزية ينتقل المذيب عبر الغشاء شبه المنفذ من المحلول:",["الأكثر تركيزًا إلى الأقل تركيزًا","الأقل تركيزًا إلى الأكثر تركيزًا","الأعلى حجمًا إلى الأقل حجمًا"],1,"ينتقل المذيب نحو المحلول الأكثر تركيزًا بالمذاب."],
+[3,"أي مما يأتي <b>ليس</b> من الخواص الجامعة للمحاليل؟",["انخفاض الضغط البخاري","انخفاض درجة التجمد","انخفاض درجة الغليان"],2,"الذي يحدث هو ارتفاع درجة الغليان لا انخفاضها."],
+[3,"المادة التي لا تنتج أيونات في محلولها المائي تسمى:",["غير متأينة","متأينة ضعيفة","متأينة قوية"],0,"مثل السكروز والإيثانول، ومحاليلها لا توصل التيار."],
+[3,"أي مما يأتي يقل بزيادة عدد جسيمات المذاب في المحلول؟",["درجة الغليان","درجة التجمد","الضغط الأسموزي"],1,"درجة الغليان والضغط الأسموزي يزدادان بزيادة عدد الجسيمات."],
+[3,"درجة غليان المحلول مقارنة بدرجة غليان المذيب النقي تكون:",["أقل منها","أعلى منها","مساوية لها"],1,"لأن الضغط البخاري للمحلول أقل، فيحتاج إلى حرارة أعلى ليغلي."],
+[3,"وُضع كأس ماء نقي وكأس ماء مالح عند $0 °C$، فما الذي يحدث؟",["يتجمد النقي ويبقى المالح سائلًا","يتجمد المالح ويبقى النقي سائلًا","يتجمد كلاهما في الوقت نفسه"],0,"درجة تجمد الماء المالح أقل من $0 °C$."],
+[3,"أُذيب $1 mol$ من كل مادة في $1 kg$ من الماء، فأي المحاليل أعلى في درجة الغليان؟",["$NaCl$","$LiF$","$CaCl_2$"],2,"$CaCl_2$ ينتج $3$ أيونات، وكل من $NaCl$ و $LiF$ ينتج أيونين."],
+[3,"تكون درجة غليان المحلول أعلى من المذيب النقي لأن المذاب غير المتطاير:",["يخفض الضغط البخاري","يرفع الضغط البخاري","يرفع الضغط الجوي"],0,"يغلي السائل عندما يعادل ضغطه البخاري الضغط الجوي، فيحتاج المحلول إلى حرارة أعلى."],
+[3,"يُرش $NaCl$ على الطرق شتاءً لأنه:",["يرفع درجة تجمد الماء","يخفض درجة تجمد الماء","يتفاعل مع الجليد فينتج غازًا"],1,"يبقى الماء سائلًا عند درجات أقل من الصفر."],
+[3,"ما مقدار الانخفاض في درجة تجمد محلول سكر مائي تركيزه $0.66 m$؟ $(K_f = 1.86 °C/m)$",["$2.82 °C$","$0.35 °C$","$1.23 °C$"],2,"$ΔT_f = 1.86 × 0.66 = 1.23 °C$"],
+[3,"ما درجة غليان محلول سكر مائي تركيزه $2 m$؟ $(K_b = 0.512 °C/m)$",["$100.512 °C$","$98.976 °C$","$101.024 °C$"],2,"$ΔT_b = 0.512 × 2 = 1.024 °C$ <br>درجة الغليان: $100 + 1.024 = 101.024 °C$"],
+[3,"أُذيب $1 mol$ من السكر في $500 g$ من الماء، فما مقدار الارتفاع في درجة الغليان؟ $(K_b = 0.512 °C/m)$",["$1.024 °C$","$0.512 °C$","$0.256 °C$"],0,"$m = 1 / 0.5 = 2 m$ <br>$ΔT_b = 0.512 × 2 = 1.024 °C$"],
+[3,"الضغط الإضافي الناتج عن انتقال جزيئات الماء إلى المحلول المركز هو الضغط:",["البخاري","الأسموزي","الجوي"],1,"الضغط الأسموزي خاصية جامعة تعتمد على عدد جسيمات المذاب."],
+[4,"أي الخواص الآتية من خواص القواعد؟",["طعمها لاذع","ملمسها زلق","تحول ورق تباع الشمس إلى الأحمر"],1,"القواعد طعمها مر وملمسها زلق وتحول ورق تباع الشمس إلى الأزرق."],
+[4,"ينتج من تفاعل الحمض مع كربونات الفلز غاز:",["$CO_2$","$O_2$","$Cl_2$"],0,"مثال: $2HCl + CaCO_3 → CaCl_2 + H_2O + CO_2$"],
+[4,"حمض برونستد – لوري هو المادة:",["المستقبلة لأيون $H^+$","المانحة لزوج إلكترونات","المانحة لأيون $H^+$"],2,"المستقبلة لأيون $H^+$ قاعدة برونستد – لوري، والمانحة لزوج إلكترونات قاعدة لويس."],
+[4,"القاعدة المرافقة للحمض $H_2SO_4$ هي:",["$HSO_4^-$","$SO_4^{2-}$","$H_3SO_4^+$"],0,"ننزع أيون $H^+$ واحدًا من الحمض."],
+[4,"الحمض المرافق للقاعدة $NH_3$ هو:",["$NH_2^-$","$N_2H_4$","$NH_4^+$"],2,"نضيف أيون $H^+$ إلى القاعدة: $NH_3 + H^+ → NH_4^+$"],
+[4,"في التفاعل $BF_3 + NH_3 → BF_3NH_3$ يُعد $BF_3$:",["قاعدة لويس","حمض لويس","حمض أرهينيوس"],1,"$BF_3$ يستقبل زوج إلكترونات من النيتروجين في $NH_3$."],
+[4,"أي الأحماض الآتية ثنائي البروتون؟",["$HNO_3$","$H_3PO_4$","$H_2CO_3$"],2,"فيه ذرتا هيدروجين قابلتان للتأين. و $HNO_3$ أحادي، و $H_3PO_4$ ثلاثي."],
+[4,"المحاليل التي تتميز بطعم مر هي:",["القاعدية","الحمضية","المتعادلة"],0,"الطعم المر للقواعد، والطعم الحمضي اللاذع للأحماض. ولا تُختبر المواد الكيميائية بالتذوق."],
+[4,"تحول الأحماض لون ورق تباع الشمس من:",["الأحمر إلى الأزرق","الأزرق إلى الأحمر","الأصفر إلى الأزرق"],1,"الأحماض تحول الأزرق إلى أحمر، والقواعد تحول الأحمر إلى أزرق."],
+[4,"الغاز المتصاعد من تفاعل حمض الهيدروكلوريك مع الخارصين هو:",["الهيدروجين","الأكسجين","الكلور"],0,"$Zn + 2HCl → ZnCl_2 + H_2$"],
+[4,"في المحلول المتعادل يتساوى تركيز أيونات $H^+$ مع تركيز أيونات:",["$Cl^-$","$OH^-$","$Na^+$"],1,"$[H^+] = [OH^-]$"],
+[4,"في المحلول الحمضي يكون تركيز $H^+$:",["مساويًا لتركيز $OH^-$","أقل من تركيز $OH^-$","أكبر من تركيز $OH^-$"],2,"في الحمضي $[H^+]$ أكبر، وفي القاعدي $[OH^-]$ أكبر."],
+[4,"المادة التي تتأين في الماء منتجة $OH^-$ وفق نموذج أرهينيوس هي:",["حمض","ملح متعادل","قاعدة"],2,"قاعدة أرهينيوس تحتوي على مجموعة هيدروكسيد وتنتج $OH^-$، والحمض ينتج $H^+$."],
+[4,"أي القواعد الآتية لا يفسر نموذج أرهينيوس قاعديتها؟",["$NH_3$","$KOH$","$NaOH$"],0,"الأمونيا لا تحتوي على مجموعة $OH$، لكنها تنتج $OH^-$ في الماء."],
+[4,"أيون الهيدروجين المرتبط بجزيء ماء برابطة تساهمية يسمى أيون:",["الأمونيوم","الهيدرونيوم","الهيدروكسيد"],1,"$H^+ + H_2O → H_3O^+$"],
+[4,"المادة المستقبلة لأيون $H^+$ حسب نموذج برونستد – لوري هي:",["قاعدة","حمض","ملح"],0,"القاعدة تستقبل $H^+$ والحمض يمنحه."],
+[4,"القاعدة المرافقة للحمض $NH_4^+$ هي:",["$NH_2^-$","$NH_3$","$NH_4OH$"],1,"ننزع $H^+$ واحدًا: $NH_4^+ → NH_3 + H^+$"],
+[4,"القاعدة المرافقة للحمض $HS^-$ هي:",["$H_2S$","$S$","$S^{2-}$"],2,"بنزع $H^+$ تزداد الشحنة السالبة بمقدار $1$."],
+[4,"القاعدة المرافقة للحمض $H_2PO_4^-$ هي:",["$H_3PO_4$","$HPO_4^{2-}$","$PO_4^{3-}$"],1,"ننزع $H^+$ واحدًا فقط: $H_2PO_4^- → HPO_4^{2-} + H^+$"],
+[4,"القاعدة المرافقة للحمض $CH_3COOH$ هي:",["$CH_3COOH_2^+$","$CH_2COOH$","$CH_3COO^-$"],2,"الهيدروجين المتأين هو المرتبط بالأكسجين."],
+[4,"القاعدة المرافقة للحمض $HClO_4$ هي:",["$ClO_4^-$","$H_2ClO_4^+$","$ClO_3^-$"],0,"ينزع $H^+$ ولا يتغير عدد ذرات الأكسجين."],
+[4,"القاعدة المرافقة للحمض $HF$ هي:",["$H_2F^+$","$F^-$","$F_2$"],1,"$HF → F^- + H^+$"],
+[4,"القاعدة المرافقة للحمض $HNO_3$ هي:",["$NO_3^-$","$H_2NO_3^+$","$NO_2^-$"],0,"$HNO_3 → NO_3^- + H^+$"],
+[4,"القاعدة المرافقة للحمض $HSO_4^-$ هي:",["$H_2SO_4$","$SO_3^{2-}$","$SO_4^{2-}$"],2,"$HSO_4^- → SO_4^{2-} + H^+$"],
+[4,"القاعدة المرافقة للحمض $H_3PO_4$ هي:",["$HPO_4^{2-}$","$H_4PO_4^+$","$H_2PO_4^-$"],2,"ننزع $H^+$ واحدًا فقط من الحمض."],
+[4,"القاعدة المرافقة للحمض $HCN$ هي:",["$CN^-$","$H_2CN^+$","$CN^+$"],0,"$HCN → CN^- + H^+$"],
+[4,"الحمض المرافق للقاعدة $HCO_3^-$ هو:",["$CO_3^{2-}$","$H_2CO_3$","$CO_2$"],1,"نضيف $H^+$: $HCO_3^- + H^+ → H_2CO_3$"],
+[4,"الحمض المرافق للقاعدة $Cl^-$ هو:",["$HCl$","$Cl_2$","$HClO$"],0,"$Cl^- + H^+ → HCl$"],
+[4,"الحمض المرافق للقاعدة $NH_2^-$ هو:",["$NH_4^+$","$NH^{2-}$","$NH_3$"],2,"$NH_2^- + H^+ → NH_3$"],
+[4,"الحمض المرافق للقاعدة $O^{2-}$ هو:",["$H_2O$","$OH^-$","$H_3O^+$"],1,"$O^{2-} + H^+ → OH^-$"],
+[4,"المادة التي تستقبل زوجًا من الإلكترونات حسب لويس هي:",["قاعدة","حمض","ملح"],1,"حمض لويس يستقبل زوج الإلكترونات وقاعدة لويس تمنحه."],
+[4,"أي المواد الآتية قاعدة لويس؟",["$BCl_3$","$AlCl_3$","$PH_3$"],2,"على ذرة الفوسفور زوج إلكترونات حر تمنحه. أما $B$ و $Al$ فينقصهما زوج إلكترونات."],
+[4,"أي المواد الآتية حمض لويس؟",["$AlCl_3$","$H_2O$","$NH_3$"],0,"ذرة الألومنيوم محاطة بستة إلكترونات فتستقبل زوجًا."],
+[4,"أي الأيونات الآتية حمض لويس؟",["$F^-$","$Cu^{2+}$","$S^{2-}$"],1,"الأيون الموجب يستقبل أزواج الإلكترونات، والأيونات السالبة تمنحها."],
+[4,"أي الأيونات الآتية قاعدة لويس؟",["$OH^-$","$H^+$","$Cu^{2+}$"],0,"على الأكسجين في $OH^-$ أزواج إلكترونات حرة يمنحها."],
+[4,"المواد المترددة (الأمفوتيرية) تسلك سلوك:",["الأحماض فقط","القواعد فقط","الأحماض والقواعد"],2,"تسلك أحد السلوكين بحسب المادة التي تتفاعل معها."],
+[4,"أي المواد الآتية مترددة؟",["$HCl$","$H_2O$","$NaOH$"],1,"الماء قاعدة مع $HF$ وحمض مع $NH_3$."],
+[4,"أي المجموعات الآتية جميع أحماضها أحادية البروتون؟",["$HCl , H_2CO_3 , HF$","$HBr , H_2SO_4 , HClO_4$","$HF , HBr , HNO_3$"],2,"كل منها يمنح $H^+$ واحدًا. و $H_2CO_3$ و $H_2SO_4$ ثنائيا البروتون."],
+[4,"أي الأحماض الآتية ثلاثي البروتون؟",["$H_3PO_4$","$H_2SO_4$","$CH_3COOH$"],0,"في $CH_3COOH$ أربع ذرات هيدروجين، لكن ذرة واحدة منها تتأين."],
+[4,"يتحد الأنهيدريد الحمضي مع الماء فينتج:",["قاعدة","ملح","حمض"],2,"مثال: $CO_2 + H_2O → H_2CO_3$"],
+[4,"أي الأكاسيد الآتية أنهيدريد قاعدي؟",["$CO_2$","$CaO$","$SO_3$"],1,"أكاسيد الفلزات قاعدية: $CaO + H_2O → Ca(OH)_2$"],
+[4,"يتكون ملح إبسوم من كبريتات المغنيسيوم، وتنتج من تفاعل $SO_3$ مع:",["$MgO$","$NaCl$","$CaO$"],0,"$SO_3 + MgO → MgSO_4$"],
+[5,"أي الأحماض الآتية قوي؟",["$HNO_3$","$HF$","$CH_3COOH$"],0,"$HNO_3$ يتأين كليًا، والآخران يتأينان جزئيًا."],
+[5,"أي القواعد الآتية ضعيفة؟",["$NaOH$","$Ba(OH)_2$","$CH_3NH_2$"],2,"ميثيل أمين يتأين جزئيًا، والهيدروكسيدان يتأينان كليًا."],
+[5,"أي قيم $K_a$ الآتية تدل على أضعف حمض؟",["$6.3×10^{-4}$","$4.0×10^{-10}$","$1.8×10^{-5}$"],1,"كلما صغرت قيمة $K_a$ كان الحمض أضعف."],
+[5,"الحمض الضعيف موصل غير جيد للكهرباء لأنه:",["يتأين كليًا","لا يذوب في الماء","يتأين جزئيًا"],2,"ينتج عددًا قليلًا من الأيونات."],
+[5,"الأحماض التي تتأين كليًا في الماء تسمى أحماضًا:",["قوية","ضعيفة","مترددة"],0,"مثل $HCl$ و $HNO_3$ و $H_2SO_4$."],
+[5,"أي الأزواج الآتية كلاهما حمض قوي؟",["$HCl , H_2S$","$HI , H_2SO_4$","$HNO_3 , HClO$"],1,"$H_2S$ و $HClO$ حمضان ضعيفان."],
+[5,"أي الأحماض الآتية ضعيف؟",["$HI$","$HClO$","$HBr$"],1,"$HI$ و $HBr$ قويان، و $HClO$ يتأين جزئيًا."],
+[5,"محلول $HCl$ موصل جيد للكهرباء لأنه:",["يتأين كليًا","يتأين جزئيًا","يبقى جزيئات في الماء"],0,"كثرة الأيونات في المحلول تجعله موصلًا جيدًا."],
+[5,"محلول الأمونيا موصل رديء للكهرباء لأن الأمونيا:",["قاعدة قوية","مادة غير قطبية","قاعدة ضعيفة"],2,"تتأين جزئيًا فتنتج أيونات قليلة."],
+[5,"قيم $K_a$: $HF = 6.3×10^{-4}$، $HCN = 6.2×10^{-10}$، $HS^- = 1×10^{-19}$، فأيها الأقوى؟",["$HF$","$HCN$","$HS^-$"],0,"الأقوى هو صاحب أكبر قيمة $K_a$."],
+[5,"قيم $K_b$: $CH_3NH_2 = 4.3×10^{-4}$، $NH_3 = 2.5×10^{-5}$، $C_6H_5NH_2 = 4.3×10^{-10}$، فأيها الأقوى؟",["$NH_3$","$CH_3NH_2$","$C_6H_5NH_2$"],1,"القاعدة الأقوى هي صاحبة أكبر قيمة $K_b$."],
+[5,"ناتجا تأين $HCO_3^-$ بوصفه قاعدة في الماء هما:",["$CO_3^{2-} + H_3O^+$","$CO_2 + H_2$","$H_2CO_3 + OH^-$"],2,"القاعدة تستقبل $H^+$ من الماء: $HCO_3^- + H_2O ⇌ H_2CO_3 + OH^-$"],
+[5,"ناتجا التأين الأول للحمض $H_2CO_3$ في الماء هما:",["$H_2CO_3 + OH^-$","$CO_3^{2-} + OH^-$","$HCO_3^- + H_3O^+$"],2,"في التأين الأول يمنح الحمض $H^+$ واحدًا للماء."],
+[6,"إذا كان $[H^+] = 1.0×10^{-4} M$ عند $298 K$ فإن $[OH^-]$ يساوي:",["$1.0×10^{-10} M$","$1.0×10^{-4} M$","$1.0×10^{-18} M$"],0,"$[OH^-] = K_w / [H^+] = 10^{-14} / 10^{-4} = 10^{-10} M$"],
+[6,"ما قيمة $pH$ لمحلول فيه $[H^+] = 1.0×10^{-3} M$؟",["$11$","$3$","$-3$"],1,"$pH = -log(1.0×10^{-3}) = 3$"],
+[6,"إذا كان $pOH = 4$ عند $298 K$ فالمحلول:",["قاعدي، وقيمة $pH = 10$","حمضي، وقيمة $pH = 4$","حمضي، وقيمة $pH = 10$"],0,"$pH = 14 - 4 = 10$، وهي أكبر من $7$ فالمحلول قاعدي."],
+[6,"ما قيمة $pH$ لمحلول فيه $[OH^-] = 1.0×10^{-2} M$ عند $298 K$؟",["$2$","$14$","$12$"],2,"$pOH = 2$ <br>$pH = 14 - 2 = 12$"],
+[6,"محلول قيمة $pH$ له أقل من $7$ عند $298 K$ يكون:",["قاعديًا","حمضيًا","متعادلًا"],1,"أقل من $7$ حمضي، وأكبر من $7$ قاعدي."],
+[6,"محلول قيمة $pH$ له تساوي $7$ عند $298 K$ يكون:",["حمضيًا","قاعديًا","متعادلًا"],2,"عندها $[H^+] = [OH^-] = 1.0×10^{-7} M$"],
+[6,"تركيز $H^+$ في كوب قهوة $1.0×10^{-5} M$ عند $298 K$، فما قيمة $pOH$؟",["$5$","$9$","$14$"],1,"$pH = 5$ <br>$pOH = 14 - 5 = 9$"],
+[6,"قيمة $pH$ للحليب $6.5$ عند $298 K$، فما قيمة $pOH$؟",["$7.5$","$6.5$","$8.5$"],0,"$pOH = 14 - 6.5 = 7.5$"],
+[6,"محلول فيه $[OH^-] = 1.0×10^{-3} M$ عند $298 K$، فما $[H^+]$؟",["$1.0×10^{-3} M$","$1.0×10^{-11} M$","$1.0×10^{11} M$"],1,"$[H^+] = 10^{-14} / 10^{-3} = 10^{-11} M$"],
+[7,"ناتجا تفاعل التعادل بين حمض وهيدروكسيد فلز هما:",["ملح وهيدروجين","حمض وقاعدة مرافقة","ملح وماء"],2,"مثال: $HCl + NaOH → NaCl + H_2O$"],
+[7,"المحلول معروف التركيز المستعمل في المعايرة يسمى:",["المحلول القياسي","المحلول المشبع","الكاشف"],0,"يُستعمل لمعرفة تركيز المحلول المجهول."],
+[7,"النقطة التي يتغير عندها لون الكاشف هي:",["نقطة التكافؤ","نقطة نهاية المعايرة","نقطة التجمد"],1,"أما نقطة التكافؤ فهي التي تتساوى عندها مولات $H^+$ مع مولات $OH^-$."],
+[7,"لزم $20 mL$ من $NaOH$ تركيزه $0.1 M$ لمعادلة $10 mL$ من $HCl$، فما تركيز الحمض؟",["$0.05 M$","$2 M$","$0.2 M$"],2,"نسبة التفاعل $1:1$ <br>$M = (0.1 × 20) / 10 = 0.2 M$"],
+[7,"الأصباغ التي يتغير لونها تبعًا لتركيز $H^+$ في المحلول هي:",["الكواشف","المحاليل القياسية","الأملاح"],0,"مثل الميثيل البرتقالي والفينولفثالين."],
+[7,"معرفة تركيز محلول مجهول بتفاعله مع محلول معلوم التركيز تسمى:",["الجلفنة","المعايرة","التقطير"],1,"المعايرة تفاعل تعادل بين حمض وقاعدة يُعرف به تركيز أحدهما."],
+[7,"عند نقطة التكافؤ يكون عدد مولات $H^+$ من الحمض:",["أكبر من مولات $OH^-$","أقل من مولات $OH^-$","مساويًا لمولات $OH^-$"],2,"هذا تعريف نقطة التكافؤ."],
+[7,"تفاعل أيونات الملح مع الماء لتكوين $H_3O^+$ أو $OH^-$ يسمى:",["تميُّه الأملاح","المعايرة","التعادل"],0,"يحدث لأيون الحمض الضعيف السالب وأيون القاعدة الضعيفة الموجب."],
+[7,"ينتج الملح القاعدي من تفاعل:",["قاعدة قوية وحمض ضعيف","قاعدة ضعيفة وحمض قوي","قاعدة قوية وحمض قوي"],0,"مثل $KF$. يتبع الملح الطرف الأقوى."],
+[7,"ينتج الملح الحمضي من تفاعل:",["قاعدة قوية وحمض ضعيف","قاعدة قوية وحمض قوي","قاعدة ضعيفة وحمض قوي"],2,"مثل $NH_4Cl$. يتبع الملح الطرف الأقوى."],
+[7,"المحلول الذي يقاوم التغير في قيمة $pH$ عند إضافة كمية محدودة من حمض أو قاعدة هو المحلول:",["القياسي","المنظم","المشبع"],1,"مثل النظام $HF/F^-$."],
+[7,"يتكون المحلول المنظم من حمض ضعيف و:",["قاعدة قوية فقط","قاعدته المرافقة","حمض قوي"],1,"أو من قاعدة ضعيفة وحمضها المرافق."],
+[7,"من المحاليل المنظمة في الحياة اليومية:",["ماء المطر","عصير الليمون","الدم"],2,"يضبط النظام $H_2CO_3/HCO_3^-$ قيمة $pH$ في الدم."],
+[8,"الأكسدة هي:",["فقد الإلكترونات","اكتساب الإلكترونات","نقصان عدد التأكسد"],0,"عند فقد الإلكترونات يزداد عدد التأكسد."],
+[8,"أي مما يأتي نصف تفاعل اختزال؟",["$K → K^+ + e^-$","$2Cl^- → Cl_2 + 2e^-$","$Ag^+ + e^- → Ag$"],2,"في الاختزال تظهر الإلكترونات مع المتفاعلات لأنها تُكتسب."],
+[8,"عدد تأكسد $S$ في $H_2SO_4$:",["$+6$","$+4$","$-2$"],0,"$2(+1) + S + 4(-2) = 0$ إذن $S = +6$"],
+[8,"عدد تأكسد $O$ في $H_2O_2$:",["$-2$","$-1$","$+1$"],1,"الأكسجين في فوق الأكاسيد $-1$، والتحقق: $2(+1) + 2(-1) = 0$"],
+[8,"العامل المؤكسد في $Zn + Cu^{2+} → Zn^{2+} + Cu$ هو:",["$Zn$","$Cu^{2+}$","$Zn^{2+}$"],1,"العامل المؤكسد هو الذي يُختزل: $Cu^{2+}$ اكتسب إلكترونين."],
+[8,"كانت الأكسدة تُعرف قديمًا بأنها اتحاد المادة مع:",["الأكسجين","الهيدروجين","الكربون"],0,"أما التعريف الحديث فهو فقد الإلكترونات."],
+[8,"في التفاعل $2Ce + 3Cu^{2+} → 3Cu + 2Ce^{3+}$ المادة التي تأكسدت هي:",["$Cu^{2+}$","$Ce^{3+}$","$Ce$"],2,"تغير عدد تأكسد السيريوم من $0$ إلى $+3$."],
+[8,"العامل المختزل في $2Ag^+ + Pb → 2Ag + Pb^{2+}$ هو:",["$Pb$","$Ag^+$","$Ag$"],0,"العامل المختزل هو الذي يتأكسد: $Pb$ فقد إلكترونين."],
+[8,"العامل المؤكسد في $3Ni + 2Cr^{3+} → 3Ni^{2+} + 2Cr$ هو:",["$Ni$","$Ni^{2+}$","$Cr^{3+}$"],2,"$Cr^{3+}$ اكتسب إلكترونات فاختُزل، فهو العامل المؤكسد."],
+[8,"العامل المختزل في $Zn^{2+} + 2Cl^- → Zn + Cl_2$ هو:",["$Zn^{2+}$","$Cl^-$","$Cl_2$"],1,"$Cl^-$ فقد إلكترونًا فتأكسد من $-1$ إلى $0$."],
+[8,"العامل المؤكسد في $Mg + I_2 → MgI_2$ هو:",["$Mg$","$MgI_2$","$I_2$"],2,"اليود اختُزل من $0$ إلى $-1$."],
+[8,"في التفاعل $Cl_2 + ZnI_2 → ZnCl_2 + I_2$ العنصر الذي تأكسد هو:",["الكلور","اليود","الخارصين"],1,"اليود من $-1$ إلى $0$، والكلور اختُزل، والخارصين لم يتغير."],
+[8,"عند تحول $NO_3^-$ إلى $NH_4^+$ بتفاعله مع $Zn$ يكون العامل المؤكسد:",["$NO_3^-$","$Zn$","$NH_4^+$"],0,"عدد تأكسد النيتروجين نقص من $+5$ إلى $-3$، فاختُزل $NO_3^-$."],
+[8,"تُعد عناصر المجموعة $17$ عوامل:",["مختزلة قوية","محفزة","مؤكسدة قوية"],2,"كهروسالبيتها عالية فتكتسب الإلكترونات بسهولة."],
+[8,"العامل المؤكسد هو المادة التي:",["تُختزل وتكتسب إلكترونات","تتأكسد وتفقد إلكترونات","يزداد عدد تأكسدها"],0,"تؤكسد غيرها، فتُختزل هي وينقص عدد تأكسدها."],
+[8,"العامل المختزل هو المادة التي:",["تُختزل وتكتسب إلكترونات","تتأكسد وتفقد إلكترونات","يقل عدد تأكسدها"],1,"تختزل غيرها، فتتأكسد هي ويزداد عدد تأكسدها."],
+[8,"عدد تأكسد العنصر في حالته الحرة غير المتحدة يساوي:",["$+1$","$-1$","$0$"],2,"مثل $Na$ و $O_2$ و $Cl_2$."],
+[8,"عدد تأكسد $P$ في $AlPO_4$:",["$+3$","$+5$","$+4$"],1,"$(+3) + P + 4(-2) = 0$ إذن $P = +5$"],
+[8,"عدد تأكسد $Cl$ في $KClO_3$:",["$+5$","$+3$","$-1$"],0,"$(+1) + Cl + 3(-2) = 0$ إذن $Cl = +5$"],
+[8,"عدد تأكسد $S$ في $SO_3^{2-}$:",["$+4$","$+6$","$-2$"],0,"$S + 3(-2) = -2$ إذن $S = +4$"],
+[8,"عدد تأكسد $Cr$ في $Cr_2O_3$:",["$+2$","$+3$","$+6$"],1,"$2Cr + 3(-2) = 0$ إذن $Cr = +3$"],
+[8,"عدد تأكسد $I$ في $IO_4^-$:",["$+5$","$+8$","$+7$"],2,"$I + 4(-2) = -1$ إذن $I = +7$"],
+[8,"عدد تأكسد $As$ في $AsO_4^{3-}$:",["$+3$","$+5$","$+8$"],1,"$As + 4(-2) = -3$ إذن $As = +5$"],
+[8,"عدد تأكسد $N$ في $N_2H_4$:",["$-3$","$+2$","$-2$"],2,"$2N + 4(+1) = 0$ إذن $N = -2$"],
+[8,"عدد تأكسد $N$ في $NH_4^+$:",["$-3$","$+4$","$-4$"],0,"$N + 4(+1) = +1$ إذن $N = -3$"],
+[8,"يكون عدد تأكسد الفوسفور $+3$ في:",["$H_3PO_4$","$PH_3$","$H_3PO_3$"],2,"$3(+1) + P + 3(-2) = 0$ إذن $P = +3$ <br>وهو $+5$ في $H_3PO_4$ و $-3$ في $PH_3$."],
+[8,"عند تحول $MnO_4^-$ إلى $Mn^{2+}$ يحدث:",["أكسدة للمنجنيز","اختزال للمنجنيز","أكسدة للأكسجين"],1,"عدد تأكسد المنجنيز نقص من $+7$ إلى $+2$."],
+[8,"أي العبارات الآتية صحيحة؟ العناصر ذات الكهروسالبية:",["المنخفضة عوامل مختزلة قوية","المنخفضة عوامل مؤكسدة قوية","العالية عوامل مختزلة قوية"],0,"العنصر منخفض الكهروسالبية يفقد إلكتروناته بسهولة، مثل فلزات المجموعة $1$."],
+[9,"عند الوزن في وسط حمضي يوازن الهيدروجين بإضافة:",["$OH^-$","$H^+$","$H_2$"],1,"ويوازن الأكسجين بإضافة $H_2O$."],
+[9,"عدد الإلكترونات اللازمة لوزن $MnO_4^- + 8H^+ + ne^- → Mn^{2+} + 4H_2O$ هو:",["$5$","$3$","$7$"],0,"الشحنة يسارًا: $-1 + 8 - n$، ويمينًا: $+2$ <br>إذن $n = 5$"],
+[9,"معامل $Ag^+$ في المعادلة الموزونة لتفاعل $Cu + Ag^+ → Cu^{2+} + Ag$:",["$1$","$3$","$2$"],2,"$Cu$ يفقد إلكترونين وكل $Ag^+$ يكتسب واحدًا: $Cu + 2Ag^+ → Cu^{2+} + 2Ag$"],
+[9,"معامل $Fe^{2+}$ بعد وزن $MnO_4^- + Fe^{2+} → MnO_2 + Fe^{3+}$:",["$5$","$3$","$1$"],1,"المنجنيز من $+7$ إلى $+4$ يكتسب $3$ إلكترونات، وكل $Fe^{2+}$ يفقد واحدًا."],
+[9,"معامل $H^+$ بعد وزن $NO_3^- + Zn → NO_2 + Zn^{2+}$ في وسط حمضي:",["$2$","$8$","$4$"],2,"$2NO_3^- + Zn + 4H^+ → 2NO_2 + Zn^{2+} + 2H_2O$"],
+[9,"عند وزن $MnO_4^- + Sn^{2+} → Mn^{2+} + Sn^{4+}$ تكون نسبة معاملي $MnO_4^-$ إلى $Sn^{2+}$:",["$2:5$","$5:2$","$1:5$"],0,"المنجنيز يكتسب $5$ إلكترونات والقصدير يفقد $2$، فنضرب الأول في $2$ والثاني في $5$."],
+[9,"معامل $BiO_3^-$ بعد وزن $Mn^{2+} + BiO_3^- → MnO_4^- + Bi^{3+}$ في وسط حمضي:",["$2$","$7$","$5$"],2,"المنجنيز يفقد $5$ إلكترونات والبزموت يكتسب $2$، فتكون النسبة $2$ من $Mn^{2+}$ إلى $5$ من $BiO_3^-$."],
+[9,"معامل $SO_2$ بعد وزن $MnO_4^- + SO_2 → Mn^{2+} + SO_4^{2-}$ في وسط حمضي:",["$2$","$5$","$3$"],1,"الكبريت يفقد $2$ والمنجنيز يكتسب $5$: $2MnO_4^- + 5SO_2 + 2H_2O → 2Mn^{2+} + 5SO_4^{2-} + 4H^+$"],
+[9,"معامل $OH^-$ بعد وزن $ClO_3^- + SO_2 → Cl^- + SO_4^{2-}$ في وسط قاعدي:",["$6$","$3$","$2$"],0,"$ClO_3^- + 3SO_2 + 6OH^- → Cl^- + 3SO_4^{2-} + 3H_2O$"],
+[10,"في الخلية الجلفانية تحدث الأكسدة عند:",["الكاثود","القنطرة الملحية","الأنود"],2,"الأكسدة عند الأنود دائمًا، والاختزال عند الكاثود."],
+[10,"تنتقل الإلكترونات في السلك الخارجي من:",["الأنود إلى الكاثود","الكاثود إلى الأنود","القنطرة إلى الأنود"],0,"تُفقد الإلكترونات عند الأنود وتُكتسب عند الكاثود."],
+[10,"جهد قطب الهيدروجين القياسي يساوي:",["$1 V$","$0 V$","$-1 V$"],1,"هو القطب المرجعي الذي تُقاس به جهود الأقطاب الأخرى."],
+[10,"إذا كان $E°$ للكاثود $+0.80 V$ وللأنود $-0.76 V$، فجهد الخلية:",["$+1.56 V$","$+0.04 V$","$-1.56 V$"],0,"$E°_{cell} = 0.80 - (-0.76) = +1.56 V$"],
+[10,"في الرمز $Zn | Zn^{2+} || Cu^{2+} | Cu$ الكاثود هو:",["$Zn$","$Cu$","$Zn^{2+}$"],1,"يُكتب الأنود يسارًا والكاثود يمينًا."],
+[10,"دراسة عمليات الأكسدة والاختزال التي تتحول خلالها الطاقة الكيميائية إلى كهربائية والعكس هي الكيمياء:",["الحيوية","العضوية","الكهربائية"],2,"ومن تطبيقاتها البطاريات والطلاء بالكهرباء."],
+[10,"الخلايا التي تنتج تيارًا كهربائيًا من تفاعل أكسدة واختزال تلقائي هي خلايا:",["جلفانية","تحليل كهربائي","داونز"],0,"خلايا التحليل الكهربائي، ومنها خلية داونز، تحتاج إلى مصدر تيار."],
+[10,"رمز الخلية للتفاعل $Zn + Cu^{2+} → Zn^{2+} + Cu$ هو:",["$Cu^{2+} | Cu || Zn | Zn^{2+}$","$Cu | Cu^{2+} || Zn^{2+} | Zn$","$Zn | Zn^{2+} || Cu^{2+} | Cu$"],2,"نصف تفاعل الأكسدة يسارًا ثم القنطرة الملحية ثم نصف تفاعل الاختزال، وكل منهما: متفاعل ثم ناتج."],
+[10,"القنطرة الملحية ممر لانتقال:",["الإلكترونات","الأيونات","الذرات"],1,"الإلكترونات تنتقل في السلك، والأيونات في القنطرة."],
+[10,"فائدة القنطرة الملحية في الخلية الجلفانية أنها:",["تنقل الإلكترونات بين القطبين","توازن الشحنات فيستمر التفاعل","تخلط محلولي نصفي الخلية"],1,"دون موازنة الشحنات يتوقف انتقال الإلكترونات."],
+[10,"القطب المرجعي المستعمل لقياس جهود الاختزال هو قطب:",["النحاس","الكربون","الهيدروجين"],2,"جهده القياسي $0 V$."],
+[10,"أقوى عامل مؤكسد هو الذي جهد اختزاله القياسي:",["$+2.87 V$","$+0.33 V$","$-0.76 V$"],0,"كلما زاد جهد الاختزال سهل اختزال المادة وكانت عاملًا مؤكسدًا أقوى."],
+[10,"إذا كان $E°$ للفضة $+0.80 V$ وللنيكل $-0.26 V$، فجهد الخلية الجلفانية المكونة منهما:",["$+0.54 V$","$+1.06 V$","$-1.06 V$"],1,"الفضة كاثود لأن جهدها أكبر: $0.80 - (-0.26) = +1.06 V$"],
+[10,"إذا كان $E°$ للحديد $(Fe^{3+}/Fe)$ يساوي $-0.037 V$ وللقصدير $-0.138 V$، فإن الأنود وجهد الخلية الجلفانية:",["$Fe$، $+0.101 V$","$Sn$، $+0.175 V$","$Sn$، $+0.101 V$"],2,"الأنود هو الأقل جهدًا ($Sn$) <br>$-0.037 - (-0.138) = +0.101 V$"],
+[11,"أي البطاريات الآتية يمكن إعادة شحنها؟",["المركم الرصاصي","القلوية","الخارصين والكربون"],0,"المركم الرصاصي بطارية ثانوية، والأخريان أوليتان."],
+[11,"المحلول الموصل في المركم الرصاصي هو:",["$KOH$","$H_2SO_4$","$NH_4Cl$"],1,"ولذلك يسمى بطارية الرصاص الحمضية."],
+[11,"الأنود في البطارية القلوية هو:",["$Zn$","$MnO_2$","الجرافيت"],0,"الخارصين يتأكسد، و $MnO_2$ يُختزل عند الكاثود."],
+[11,"أي الفلزات الآتية يصلح أنودًا مضحيًا لحماية الحديد؟",["النحاس","الفضة","المغنيسيوم"],2,"جهد اختزاله أقل من الحديد فيتآكل بدلًا منه."],
+[11,"خلية جلفانية أو أكثر في عبوة واحدة تنتج تيارًا كهربائيًا تسمى:",["خلية داونز","قنطرة ملحية","بطارية"],2,"هذا تعريف البطارية."],
+[11,"البطارية التي لا يمكن إعادة شحنها تسمى بطارية:",["ثانوية","أولية","تخزين"],1,"الثانوية هي بطارية التخزين ويمكن إعادة شحنها."],
+[11,"أي البطاريات الآتية أخف وزنًا وتدوم أطول وتخزن طاقة كبيرة؟",["الليثيوم","الرصاص الحمضية","الخارصين والكربون"],0,"الليثيوم أخف فلز معروف وله أقل جهد اختزال."],
+[11,"يُستعمل الليثيوم أنودًا في البطاريات لأنه أخف الفلزات وله:",["أقل جهد اختزال","أكبر جهد اختزال","أعلى كهروسالبية"],0,"أقل جهد اختزال يعني أنه يتأكسد بسهولة."],
+[11,"بطارية النيكل – كادميوم من البطاريات:",["الأولية","غير القابلة للشحن","الثانوية"],2,"يمكن إعادة شحنها، وتُستعمل في الأدوات والهواتف اللاسلكية."],
+[11,"البطارية المستعملة في الساعات وسماعات الأذن وآلات التصوير هي بطارية:",["الرصاص الحمضية","الفضة","الخارصين والكربون"],1,"بطارية الفضة صغيرة الحجم، وكاثودها $Ag_2O$."],
+[11,"المادة التي تُختزل عند كاثود خلية وقود الهيدروجين – الأكسجين هي:",["الهيدروجين","هيدروكسيد البوتاسيوم","الأكسجين"],2,"$O_2 + 2H_2O + 4e^- → 4OH^-$"],
+[11,"الخلايا المستعملة لتوليد الكهرباء في السفن الفضائية هي خلايا:",["الرصاص الحمضية","الوقود","الخارصين والكربون"],1,"خلية وقود الهيدروجين – الأكسجين، وناتجها الماء فقط."],
+[11,"يحدث تآكل الفلز عند:",["الأنود","الكاثود","القنطرة الملحية"],0,"التآكل أكسدة للفلز، والأكسدة تحدث عند الأنود."],
+[11,"وجود الأملاح الذائبة في الماء:",["يبطئ صدأ الحديد","يسرّع صدأ الحديد","لا يؤثر في صدأ الحديد"],1,"الأيونات تزيد توصيل الماء للتيار فيسرع التفاعل."],
+[11,"أي الفلزات الآتية يتعرض للصدأ؟",["الحديد","الذهب","النحاس"],0,"الصدأ أكسيد الحديد، وينتج من تعرضه للأكسجين والماء."],
+[11,"تغليف الحديد بطبقة من الخارصين لحمايته من التآكل يسمى:",["المعايرة","الترويق","الجلفنة"],2,"تعزل الطبقة الحديد عن الهواء والرطوبة، وإذا تشققت عمل الخارصين أنودًا مضحيًا."],
+[11,"أنود خلية الخارصين والكربون الجافة هو:",["الكربون","ثاني أكسيد المنجنيز","الخارصين"],2,"$Zn → Zn^{2+} + 2e^-$"],
+[11,"الكاثود في خلية الخارصين والكربون الجافة عمود من:",["الكربون","الرصاص","الخارصين"],0,"عمود كربون محاط بعجينة $MnO_2$ الذي يُختزل."],
+[11,"الأنود في بطارية السيارة شبكة من:",["الخارصين","الرصاص","الليثيوم"],1,"الأنود $Pb$ والكاثود $PbO_2$."],
+[11,"الكاثود في البطارية القلوية هو:",["$Zn$","$MnO_2$","$Ag_2O$"],1,"و $Ag_2O$ كاثود بطارية الفضة."],
+[11,"المحلول الموصل في بطارية الفضة هو:",["$KOH$","$H_2SO_4$","$NaCl$"],0,"وهو أيضًا الموصل في البطارية القلوية."],
+[11,"البطارية القلوية أكثر كفاءة من خلية الخارصين والكربون لأن الخارصين فيها:",["عمود صلب مساحة سطحه أقل","يعمل كاثودًا لا أنودًا","مسحوق مساحة سطحه أكبر"],2,"زيادة مساحة السطح تزيد سرعة التفاعل."],
+[11,"خلية الوقود لا تنفد مثل البطاريات لأن الوقود فيها:",["لا يتفاعل داخل الخلية","يُعاد شحنه بالكهرباء","يُزوَّد من الخارج باستمرار"],2,"يستمر إنتاج الكهرباء ما دام الوقود يصل إليها."],
+[12,"تتحول الطاقة في خلية التحليل الكهربائي من:",["كهربائية إلى كيميائية","كيميائية إلى كهربائية","حرارية إلى كهربائية"],0,"والخلية الجلفانية عكسها: من كيميائية إلى كهربائية."],
+[12,"ينتج عند كاثود خلية داونز:",["غاز $Cl_2$","فلز $Na$","غاز $H_2$"],1,"يُختزل $Na^+$ عند الكاثود، ويتصاعد $Cl_2$ عند الأنود."],
+[12,"عند إعادة شحن البطارية الثانوية فإنها تعمل عمل:",["خلية جلفانية","خلية تحليل كهربائي","خلية وقود"],1,"يعكس التيار الخارجي التفاعل التلقائي."],
+[12,"استعمال الطاقة الكهربائية لإحداث تفاعل كيميائي يسمى:",["التحليل الكهربائي","التآكل","المعايرة"],0,"مثل التحليل الكهربائي لمصهور $NaCl$."],
+[12,"عند طلاء ملعقة نحاسية بالفضة كهربائيًا تكون الملعقة:",["الأنود","المحلول الموصل","الكاثود"],2,"تُختزل أيونات $Ag^+$ على الملعقة، والأنود من الفضة."],
+[12,"أي مما يأتي <b>ليس</b> من نواتج التحليل الكهربائي لماء البحر؟",["$Cl_2$","$Na$","$NaOH$"],1,"$2NaCl + 2H_2O → H_2 + Cl_2 + 2NaOH$"],
+[12,"أي مما يأتي <b>ليس</b> من نواتج التحليل الكهربائي لمصهور $NaCl$؟",["$NaOH$","$Cl_2$","$Na$"],0,"المصهور لا يحتوي على ماء: $2NaCl → 2Na + Cl_2$"],
+[12,"الأنود في خلية التحليل الكهربائي:",["سالب وتحدث عنده الأكسدة","موجب ويحدث عنده الاختزال","موجب وتحدث عنده الأكسدة"],2,"الأكسدة عند الأنود في الخليتين، والذي يختلف هو الإشارة."],
+[12,"الأنود في الخلية الجلفانية:",["موجب وتحدث عنده الأكسدة","سالب وتحدث عنده الأكسدة","سالب ويحدث عنده الاختزال"],1,"في الجلفانية الأنود سالب، وفي التحليل الكهربائي موجب."],
+[12,"التفاعل في خلية التحليل الكهربائي:",["تلقائي ولا يحتاج إلى مصدر تيار","تلقائي وينتج تيارًا كهربائيًا","غير تلقائي ويحتاج إلى مصدر تيار"],2,"يدفع مصدر التيار الخارجي التفاعل غير التلقائي."],
+[12,"لا ينتج فلز الصوديوم من التحليل الكهربائي لماء البحر لأن:",["اختزال الماء أسهل من اختزال $Na^+$","ماء البحر لا يحتوي على $Na^+$","أيونات $Na^+$ تتأكسد عند الأنود"],0,"يُختزل الماء عند الكاثود فينتج $H_2$."],
+[12,"يوصل مصهور $NaCl$ ومحلوله التيار الكهربائي لأن:",["أيوناتهما حرة الحركة","إلكتروناتهما حرة الحركة","جزيئاتهما متعادلة"],0,"في الصلب تكون الأيونات مقيدة فلا يوصل التيار."]
+];
+const ar=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+const fx=s=>s.replace(/\$([^$]+)\$/g,(_,m)=>'<span class="f">'+m.replace(/</g,'&lt;').replace(/_\{([^}]+)\}|_(\w)/g,(_,a,b)=>'<sub>'+(a||b)+'</sub>').replace(/\^\{([^}]+)\}|\^([\w+-])/g,(_,a,b)=>'<sup>'+(a||b)+'</sup>').replace(/-/g,'−')+'</span>');
+const Q=M.map(([t,q,o,a,e])=>({t,q,o,a,e}));
+const $=i=>document.getElementById(i);
+let L=Q,cur=0; /* L: الأسئلة المعروضة، x.v: اختيار الطالب */
+const done=x=>x.v!==undefined;
+
+/* ---------- أدوات العرض ---------- */
+const IC={ok:'<svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5 8.3 15 16 5.5" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+ no:'<svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5 15 15M15 5 5 15" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg>',
+ re:'<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10a6 6 0 1 0 2-4.5M6 2v4h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'};
+const SY=['nm','M','S/P','ΔT','H⁺','Ka','pH','mL','e⁻','⇌','E°','Zn','Cl₂']; /* رمز كل موضوع */
+const sym=t=>`<span class="sym" aria-hidden="true">${SY[t]}</span>`;
+/* تمييز العدد: مفرد، مثنى، جمع (٣-١٠)، تمييز منصوب (١١-٩٩)، مفرد (١٠٠) */
+const count=(n,one,two,few,many,hun)=>n===1?one:n===2?two:ar(n)+' '+(n%100>2&&n%100<11?few:n%100>10?many:hun);
+const qs=n=>count(n,'سؤال واحد','سؤالان','أسئلة','سؤالًا','سؤال');
+const pc=(a,b)=>ar(b?Math.floor(a/b*100):0)+'٪';
+const right=x=>x.v===x.a,isWrong=x=>done(x)&&x.v!==x.a;
+/* جزيء من ١٣ حلقة، حلقة لكل موضوع، تمتلئ بنسبة الإجابات الصحيحة */
+const HX=[3,2,3,2,3].flatMap((n,r)=>Array.from({length:n},(_,k)=>[177-k*67-(n===2?33.5:0),42+r*58]));
+const hex=([x,y],r)=>[0,1,2,3,4,5].map(k=>(x+r*Math.sin(k*Math.PI/3)).toFixed(1)+','+(y-r*Math.cos(k*Math.PI/3)).toFixed(1)).join(' ');
+const share=i=>{const s=Q.filter(x=>x.t===i);return s.filter(right).length/s.length};
+const mol7=(id,on)=>`<svg class="mol7" viewBox="0 0 220 316" role="img" aria-label="جزيء من ١٣ حلقة، تمتلئ كل حلقة بالإجابات الصحيحة في موضوعها"><defs>${HX.map((c,i)=>`<clipPath id="${id+i}"><polygon points="${hex(c,38.7)}"/></clipPath>`).join('')}</defs>`
+ +HX.map((c,i)=>`<g><polygon points="${hex(c,38.7)}"/><g clip-path="url(#${id+i})"><rect class="lv" style="--v:${share(i).toFixed(3)};--i:${i}" x="${c[0]-36}" y="${c[1]-39}" width="72" height="78"/></g></g>`).join('')
+ +HX.map((c,i)=>[c,i]).sort((a,b)=>(a[1]===on)-(b[1]===on)).map(([c,i])=>`<g class="${i===on?'now':''}"><polygon class="rim" points="${hex(c,38.7)}"/><text x="${c[0]}" y="${c[1]+6}" text-anchor="middle" direction="ltr">${SY[i]}</text></g>`).join('')+'</svg>';
+
+/* ---------- التشجيع ---------- */
+let streak=0,note=null; /* note: رسالة تظهر لحظة الإجابة فقط */
+const turn={};const pick=(k,a)=>a[turn[k]=((turn[k]??Math.floor(Math.random()*a.length))+1)%a.length];
+const GOOD=['أحسنت.','إجابة دقيقة.','فهم واضح للفكرة.','ممتاز.','خطوة ثابتة إلى الأمام.','الفكرة حاضرة.','تركيز جميل.'];
+const KIND=['لا بأس، التوضيح يبيّن الفكرة.','الخطأ هنا أنفع من الخطأ في الاختبار.','يمكن إعادة هذا السؤال من صفحة النتيجة.','هذا موضع يستحق دقيقة مراجعة.','لا بأس، كل تصحيح يثبّت المعلومة.'];
+const RUN={3:'ثلاث إجابات صحيحة متتالية.',5:'خمس إجابات متتالية، تركيز واضح.',8:'اكتملت الثمانية، مثل مدار الغاز النبيل.'};
+const MILE={25:['اكتمل ربع الأسئلة، بداية ثابتة.','ربع الأسئلة انتهى، والإيقاع جيد.'],50:['وصلنا إلى المنتصف، عمل متواصل يستحق التقدير.','نصف الأسئلة انتهى، والباقي أقصر مما يبدو.'],75:['ثلاثة أرباع الأسئلة انتهت، النهاية قريبة.','لم يبق سوى الربع الأخير.'],100:['اكتملت الأسئلة كلها، والنتيجة جاهزة.']};
+function cheer(x){const ok=right(x),was=streak;streak=ok?streak+1:0;
+ let say=ok?RUN[streak]||(streak%8===0?ar(streak)+' إجابة صحيحة متتالية.':pick('g',GOOD)):was>2?'توقفت السلسلة عند '+ar(was)+'، والسلسلة التالية تبدأ الآن.':pick('k',KIND);
+ if(round)say=ok?'صُحح هذا السؤال.':'ما زال يحتاج إلى مراجعة، وإعادته متاحة في أي وقت.';
+ const n=L.filter(done).length,m=round||L.length<8?0:[100,75,50,25].find(p=>n===Math.ceil(L.length*p/100))||0;
+ note={x,say,m,text:m?pick(m,MILE[m]):''}}
+
+/* ---------- جولة إعادة الأخطاء ----------
+   L تصبح قائمة الإعادة، وتُحفظ القائمة الأصلية في round.
+   الإجابة السابقة في x.old تعود كما هي إن لم يُجب الطالب عن السؤال في الجولة. */
+let round=null,said=null;
+function redo(list,from){round={base:L,list,from};list.forEach(x=>{x.old=x.v;delete x.v});note=said=null;show(list,0,'q')}
+function endRound(){const r=round;round=null;let fixed=0;
+ r.list.forEach(x=>{if(!done(x))x.v=x.old;else if(right(x)){x.fix=true;fixed++}delete x.old});
+ const n=r.list.length,left=n-fixed;
+ said={from:r.from,text:n===1?(fixed?'صُحح السؤال وأُضيف إلى النتيجة.':'ما زال السؤال في قائمة الأخطاء، وإعادته متاحة في أي وقت.')
+  :!left?'صُححت أسئلة الإعادة كلها، وعددها '+ar(n)+'.':fixed?'عدد ما صُحح في الإعادة '+ar(fixed)+' من '+ar(n)+'، والباقي في قائمة الأخطاء.':'لم يُصحح سؤال في هذه الجولة. قراءة التوضيح قبل الإعادة تساعد كثيرًا.'};
+ return r.base}
+
+/* ---------- الرسم ---------- */
+let shown=null;
+const calm=()=>matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth';
+function frame(){const end=cur===L.length,n=L.filter(done).length;
+ $('deck').classList.toggle('end',end);
+ $('cnt').textContent=end?'النتيجة':(round?'إعادة ':'السؤال ')+ar(cur+1)+' من '+ar(L.length);
+ $('score').textContent='الصحيح '+ar(L.filter(right).length)+' من '+ar(n)+' إجابة';
+ $('tube').style.setProperty('--p',n/L.length);$('tube').setAttribute('aria-label','نسبة التقدم '+pc(n,L.length));
+ const k=streak?(streak-1)%8+1:0;
+ $('oct').firstChild.innerHTML=[[25,5],[41,5],[61,25],[61,41],[41,61],[25,61],[5,41],[5,25]].map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="4.2" class="${i<k?'on':''}${i===k-1&&note?' last':''}"/>`).join('')+'<circle class="nuc" cx="33" cy="33" r="17"/>'+(streak?`<text class="num" x="33" y="41" text-anchor="middle">${ar(streak)}</text>`:'');
+ $('oct').lastChild.textContent=streak?(streak>1?'إجابات صحيحة متتالية':'إجابة صحيحة واحدة، والهدف ثمانية'):'كل إجابة صحيحة متتالية تضيف إلكترونًا';
+ $('oct').setAttribute('aria-label','الإجابات الصحيحة المتتالية: '+ar(streak));
+ [...$('line').children].forEach((li,i)=>{const b=li.firstChild,x=L[i];b.className=done(x)?(right(x)?'ok':'no'):'';
+  b.setAttribute('aria-label','السؤال '+ar(i+1)+(done(x)?(right(x)?'، صحيح':'، خطأ'):''));
+  if(i===cur){b.setAttribute('aria-current','step');const a=$('time').getBoundingClientRect(),r=b.getBoundingClientRect(),d=r.left+r.width/2-a.left-a.width/2;
+   $('time').scrollBy({left:d,behavior:Math.abs(d)<400?calm():'auto'})}else b.removeAttribute('aria-current')});
+ return end}
+function draw(focus){
+ if(round&&cur===L.length){const base=endRound();return show(base,base.length)}
+ if(frame()){shown=null;return result()}
+ const x=L[cur],fresh=shown!==x||!$('main').querySelector('.opts');
+ if(note&&note.x!==x)note=null;
+ if(fresh){shown=x;
+  $('main').innerHTML=`<section class="card"><p class="topic">${sym(x.t)}<span>${T[x.t]}</span></p><h2 class="q" tabindex="-1">${fx(x.q)}</h2><div class="opts">${x.o.map((o,i)=>`<button class="opt" data-o="${i}"><em></em><span>${fx(o)}</span><small></small></button>`).join('')}</div><div role="status"></div></section>`
+  +`<div class="nav"><button class="btn" data-go="-1">السابق</button><button class="btn quiet" data-act="end">${round?'إنهاء الإعادة':'النتيجة'}</button><button class="btn" data-go="1"></button></div>`;
+  $('mole').innerHTML=mol7('s',x.t)+'<div><p>كل حلقة موضوع، وتمتلئ بالإجابات الصحيحة.</p><ul>'+T.map((n,i)=>`<li${i===x.t?' class="now"':''}>${sym(i)}${n}</li>`).join('')+'</ul></div>'}
+ paint(x);
+ if(focus==='q'){$('main').querySelector('.q').focus({preventScroll:true});const y=$('cnt').getBoundingClientRect().top;if(y<0||matchMedia('(min-width:720px)').matches&&scrollY)scrollTo(0,0)}
+ if(focus==='next'){$('main').querySelector('[data-go="1"]').focus({preventScroll:true});
+  const b=$('main').querySelector('[role=status]').lastChild.getBoundingClientRect().bottom,lim=$('main').querySelector('.nav').getBoundingClientRect().top-12;if(b>lim)scrollBy({top:b-lim,behavior:calm()})}}
+/* يحدّث حالة السؤال المعروض دون إعادة بنائه، فتُقرأ الرسالة في قارئ الشاشة وتبقى الحركة هادئة */
+function paint(x){const d=done(x),m=$('main'),last=cur===L.length-1;
+ m.querySelectorAll('.opt').forEach((b,i)=>{const s=!d?'':i===x.a?'good':i===x.v?'bad':'';b.className='opt'+(s?' '+s:'');b.disabled=d;
+  b.children[0].innerHTML=s==='good'?IC.ok:s==='bad'?IC.no:'أبج'[i];b.children[2].textContent=s==='good'?(right(x)?'إجابتك':'الصحيح'):s==='bad'?'إجابتك':''});
+ const ok=right(x);
+ m.querySelector('[role=status]').innerHTML=d?`<div class="fb ${ok?'good':'bad'}"><p><b>${ok?'إجابة صحيحة.':'إجابة غير صحيحة.'}</b> ${note?note.say:''}</p><p>${fx(x.e)}</p></div>`
+  +(note&&note.m?`<div class="cheer"><svg viewBox="0 0 46 46" aria-hidden="true" style="--p:${note.m}"><polygon points="${hex([23,23],20)}"/><polygon pathLength="100" points="${hex([23,23],20)}"/><text class="num" x="23" y="28" text-anchor="middle">${ar(note.m)}٪</text></svg><p>${note.text}</p></div>`:''):'';
+ const [p,e,n]=m.querySelector('.nav').children;p.disabled=!cur;e.hidden=last;n.className='btn'+(d?' main':'');n.textContent=last?'عرض النتيجة':'التالي';
+ $('mole').querySelectorAll('.lv').forEach((r,i)=>r.style.setProperty('--v',share(i).toFixed(3)))}
+
+function result(){const n=L.length,ok=L.filter(right).length,ans=L.filter(done).length,left=n-ans,bad=L.filter(isWrong),fix=L.filter(x=>right(x)&&x.fix).length,p=ok/n;
+ const all=!left&&!bad.length;
+ const big=!ans?'النتيجة تبدأ بأول إجابة':left?'نتيجة حتى الآن':all?(fix?'اكتمل كل شيء':'علامة كاملة'):p>=.85?'نتيجة قوية':p>=.6?'تقدم جيد':'بداية يُبنى عليها';
+ const sub=!ans?'لم تُسجل إجابات بعد، والأسئلة في انتظار البداية.':left?'أُجيب عن '+ar(ans)+'، وبقي '+qs(left)+' بلا إجابة.':all?(fix?'لم يبق خطأ واحد. المراجعة أدت غرضها.':'كل الإجابات صحيحة من أول مرة. إنجاز يستحق الفخر.'):p>=.85?'لم يبق إلا القليل، ومراجعة الأخطاء تكمل الصورة.':p>=.6?'مراجعة الأخطاء أدناه أقصر طريق إلى نتيجة أعلى.':'التوضيحات أدناه تجمع ما يحتاج إلى مراجعة، والإعادة متاحة بلا حدود.';
+ const msg=said&&`<p class="note" role="status">${said.text}</p>`;
+ const tops=T.map((t,i)=>{const s=L.filter(x=>x.t===i),r=s.filter(right).length;return s.length?`<li>${sym(i)}<span>${t}</span><small>${ar(r)} من ${ar(s.length)}</small><span class="bar" aria-hidden="true"><b style="width:${r/s.length*100}%"></b></span></li>`:''}).join('');
+ $('main').innerHTML=`<section class="card hero">${!left&&!said?'<div class="bub" aria-hidden="true">'+Array.from({length:all?26:9},(_,i)=>`<i style="--x:${(i*37+5)%97}%;--s:${8+i*7%5*5}px;--d:${(i*.13%1.9).toFixed(2)}s;--w:${i%2?18:-18}px"></i>`).join('')+'</div>':''}${mol7('h',-1)}<div>${msg&&!said.from?msg:''}<p class="big" style="color:var(--ink)">${big}</p><h2 class="q sum" tabindex="-1">${ar(ok)} من ${ar(n)} إجابة صحيحة${ans?'، أي '+pc(ok,n):''}</h2><p>${sub}${fix&&!all?' عدد ما صُحح بالإعادة: '+ar(fix)+'.':''}</p>
+ <div class="acts">${left?`<button class="btn main" data-act="left">${ans?'إكمال الأسئلة الباقية':'بدء الأسئلة'}</button>`:''}${bad.length?`<button class="btn${left?'':' main'}" data-act="wrong">${IC.re}إعادة الأسئلة الخاطئة (${ar(bad.length)})</button>`:''}${left?'':'<button class="btn" data-act="back">العودة إلى الأسئلة</button>'}${ans?'<button class="btn quiet" data-act="all">البدء من جديد</button>':''}</div></div></section>`
+ +(bad.length?`<div class="wh" id="wh"><h3>أسئلة تحتاج إلى مراجعة</h3><span>${qs(bad.length)}</span></div>${msg&&said.from?msg:''}<ol class="card miss">${bad.map(x=>{const i=L.indexOf(x);return `<li id="w${i}"><p class="topic">${sym(x.t)}<span>السؤال ${ar(i+1)}، ${T[x.t]}</span></p><p class="q">${fx(x.q)}</p><dl class="pair"><div>${IC.no}<span><dt>إجابتك</dt><dd>${fx(x.o[x.v])}</dd></span></div><div>${IC.ok}<span><dt>الإجابة الصحيحة</dt><dd>${fx(x.o[x.a])}</dd></span></div></dl><p class="why">${fx(x.e)}</p><button class="btn" data-redo="${i}" aria-label="إعادة السؤال ${ar(i+1)}">${IC.re}إعادة هذا السؤال</button></li>`}).join('')}</ol>`
+ :ans?`<div class="card none">${IC.ok}<div>${msg&&said.from?msg:''}<p><b>قائمة الأخطاء فارغة.</b> ${left?'كل ما أُجيب عنه حتى الآن صحيح.':'لا يوجد سؤال يحتاج إلى إعادة.'}</p></div></div>`:'')
+ +`<h3>النتيجة حسب الموضوع</h3><ul class="card tops">${tops}</ul>`;
+ const to=said&&said.from&&bad.length&&$('wh');said=null;
+ $('main').querySelector('.q').focus({preventScroll:true});
+ if(to)to.scrollIntoView();else scrollTo(0,0)}
+
+/* ---------- التنقل ---------- */
+function show(list,i,focus){L=list;cur=i;shown=null;$('line').innerHTML=L.map((_,i)=>`<li><button data-i="${i}">${ar(i+1)}</button></li>`).join('');draw(focus)}
+function load(list){if(round)endRound();note=said=null;show(list,0)}
+const byTopic=()=>{const v=$('topic').value;return v===''?Q:Q.filter(x=>x.t===+v)};
+$('line').onclick=e=>{const b=e.target.closest('button');if(b){cur=+b.dataset.i;note=null;draw('q')}};
+$('main').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.o){const x=L[cur];if(done(x))return;x.v=+d.o;delete x.fix;cheer(x);draw('next')}
+ else if(d.go){cur+=+d.go;note=null;draw('q')}
+ else if(d.redo)redo([L[+d.redo]],'one');
+ else if(d.act==='end'){cur=L.length;draw()}
+ else if(d.act==='left'){cur=L.findIndex(x=>!done(x));draw('q')}
+ else if(d.act==='back'){cur=0;draw('q')}
+ else if(d.act==='wrong')redo(L.filter(isWrong),'');
+ else if(d.act==='all'){ /* ضغطتان حتى لا تُمسح الإجابات بالخطأ */
+  if(!d.sure){d.sure=1;b.textContent='تأكيد مسح الإجابات';return}
+  const a=byTopic();a.forEach(x=>{delete x.v;delete x.fix});streak=0;load(a)}};
+$('topic').innerHTML='<option value="">كل الموضوعات</option>'+T.map((t,i)=>`<option value="${i}">${t}</option>`).join('');
+$('topic').onchange=()=>load(byTopic());
+/* السمة: يُحفظ اختيارها فقط */
+const root=document.documentElement;
+function theme(t){root.dataset.theme=t;document.querySelectorAll('#themes button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===t));document.querySelector('meta[name=theme-color]').content=getComputedStyle(root).getPropertyValue('--bg').trim()}
+$('themes').onclick=e=>{const b=e.target.closest('button');if(!b)return;root.classList.add('shift');theme(b.dataset.t);setTimeout(()=>root.classList.remove('shift'),450);try{localStorage.setItem('chem-theme',b.dataset.t)}catch(e){}};
+theme(root.dataset.theme);
+/* إطار التركيز يظهر مع لوحة المفاتيح فقط */
+addEventListener('keydown',e=>{if(!e.metaKey&&!e.ctrlKey&&!e.altKey)root.dataset.keys=''},true);
+addEventListener('pointerdown',()=>delete root.dataset.keys,true);
+load(Q);
+</script>
+</body>
+</html>
